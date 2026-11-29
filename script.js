@@ -60,9 +60,10 @@ function sendBookingToWhatsApp(payload) {
         "\nDate: " +
         (payload.date || "not specified") +
         "\nCar: " +
-        payload.car
-      : "New package request:\nPackage: " +
-        payload.package +
+        payload.car +
+        (payload.est ? "\nEstimated fare: " + payload.est : "")
+      : "New package request:\nPackages (in order):\n- " +
+        payload.packages.join("\n- ") +
         "\nStart date: " +
         (payload.date || "not specified") +
         "\nTravellers: " +
@@ -92,8 +93,15 @@ document.querySelectorAll(".submit").forEach(function (btn) {
         document.getElementById("t-drop").value || "your destination";
       payload.date = document.getElementById("t-date").value;
       payload.car = document.getElementById("t-car").value;
+      payload.est = window.kayalEstimate || "";
     } else {
-      payload.package = document.getElementById("p-pkg").value;
+      payload.packages = selectedPlans.map(planLabel);
+      if (!payload.packages.length) {
+        box.textContent =
+          "Choose at least one plan above — tap a plan chip, or add plans from the cards.";
+        box.classList.add("show");
+        return;
+      }
       payload.date = document.getElementById("p-date").value;
       payload.pax = document.getElementById("p-pax").value || "2";
       payload.car = document.getElementById("p-car").value;
@@ -107,7 +115,7 @@ document.querySelectorAll(".submit").forEach(function (btn) {
           payload.drop +
           " — just hit send."
         : "Opening WhatsApp to confirm your " +
-          payload.package +
+          payload.packages.join(" + ") +
           " request (" +
           payload.pax +
           " travellers) — just hit send.";
@@ -316,4 +324,1205 @@ if (supportsHover && !prefersReducedMotion) {
   );
 
   updateHeader();
+})();
+
+// ============================================================
+// Destination showcase + multi-plan selection
+// ============================================================
+var DEST = {
+  munnar: {
+    name: "Munnar Hills",
+    label: "Munnar Hills — 2N/3D",
+    tag: "2 nights · 3 days",
+    price: "₹14,500",
+    tagline: "Mist, tea terraces and ghat roads at their quietest hour.",
+    facts: [
+      ["From Kochi", "≈130 km · 4 hrs"],
+      ["Elevation", "≈1,500 m"],
+      ["Best time", "Sep – Mar"],
+      ["Pace", "Easy, scenic"],
+    ],
+    highlights: [
+      "Hairpin ghat roads with a driver who knows every viewpoint pull-off",
+      "Rolling tea estates you can walk into for photographs",
+      "Cool, clear mornings above the cloud line at Top Station",
+      "A working spice estate stop on the way up",
+    ],
+    places: [
+      [
+        "Top Station",
+        "Viewpoint",
+        "Munnar’s highest road-accessible point, with sunrise views over the Tamil Nadu plains.",
+      ],
+      [
+        "Eravikulam National Park",
+        "Wildlife",
+        "Grasslands that are home to the endangered Nilgiri tahr.",
+      ],
+      [
+        "Mattupetty Dam",
+        "Lake",
+        "A calm reservoir ringed by shola forest and grazing land.",
+      ],
+      [
+        "Echo Point",
+        "Scenery",
+        "A hillside lake viewpoint where shouts bounce back off the valley.",
+      ],
+      [
+        "Tea Museum",
+        "Heritage",
+        "The story of Munnar’s tea estates, from plantation to the cup.",
+      ],
+      [
+        "Attukal & Lakkam Falls",
+        "Waterfalls",
+        "Cascades along the road that are fullest after the monsoon.",
+      ],
+    ],
+    days: [
+      "Kochi pickup, Cheeyappara and Valara waterfalls, spice-estate stop, check in at Munnar.",
+      "Sunrise at Top Station, Eravikulam, Mattupetty Dam, Echo Point and tea gardens.",
+      "Tea Museum, Attukal Falls, relaxed drive back to Kochi or the airport.",
+    ],
+  },
+  alleppey: {
+    name: "Alleppey Backwaters",
+    label: "Alleppey Backwaters — 1N/2D",
+    tag: "1 night · 2 days",
+    price: "₹6,800",
+    tagline: "Palm-fringed canals, slow water and a houseboat waiting on time.",
+    facts: [
+      ["From Kochi", "≈55 km · 1.5 hrs"],
+      ["Water", "Vembanad Lake"],
+      ["Best time", "Nov – Feb"],
+      ["Pace", "Slow, relaxed"],
+    ],
+    highlights: [
+      "Timed transfers matched to your houseboat check-in and check-out",
+      "Canal-side villages where paddy fields lie below sea level",
+      "Fresh karimeen and toddy-shop-style Kerala lunches",
+      "Time to add a beach or bird sanctuary stop if you like",
+    ],
+    places: [
+      [
+        "Vembanad Lake",
+        "Backwaters",
+        "Kerala’s longest lake and the main stage for houseboat cruising.",
+      ],
+      [
+        "Kumarakom Bird Sanctuary",
+        "Wildlife",
+        "Mangrove and wetland birdlife, best in the early morning.",
+      ],
+      [
+        "Alappuzha Beach",
+        "Beach",
+        "A broad sandy beach with an old pier, lovely at sunset.",
+      ],
+      [
+        "Marari Beach",
+        "Beach",
+        "A quiet fishing-village beach north of the town.",
+      ],
+      [
+        "Pathiramanal Island",
+        "Island",
+        "A small forested island on Vembanad, reached by boat.",
+      ],
+      [
+        "Kuttanad",
+        "Paddy country",
+        "Farmland cultivated below sea level, unique to this region.",
+      ],
+    ],
+    days: [
+      "Pickup from Kochi or the airport, drive to Alleppey, houseboat check-in and a lakeside afternoon.",
+      "Morning on the water, check-out, optional Alappuzha Beach stop, drop-off in Kochi.",
+    ],
+  },
+  kovalam: {
+    name: "Kovalam Coast",
+    label: "Kovalam Coast — 3N/4D",
+    tag: "3 nights · 4 days",
+    price: "₹21,200",
+    tagline:
+      "Lighthouse views, quiet estuaries and a coast road made for unhurried driving.",
+    facts: [
+      ["From Trivandrum airport", "≈15 km"],
+      ["Coastline", "Arabian Sea"],
+      ["Best time", "Oct – Mar"],
+      ["Pace", "Beachside, easy"],
+    ],
+    highlights: [
+      "Crescent beaches with calm swimming zones and lifeguards",
+      "Poovar’s estuary where river, sea and backwater meet",
+      "An Ayurveda stop on the coast road for a massage or consultation",
+      "Day trips to Trivandrum’s temples and museums",
+    ],
+    places: [
+      [
+        "Lighthouse Beach",
+        "Beach",
+        "Kovalam’s signature beach, with a red-and-white lighthouse above it.",
+      ],
+      [
+        "Hawa Beach",
+        "Beach",
+        "A wide, lively stretch with cafés and an evening crowd.",
+      ],
+      [
+        "Poovar Island",
+        "Backwaters",
+        "A tranquil estuary with a golden-sand beach and boat rides.",
+      ],
+      [
+        "Padmanabhaswamy Temple",
+        "Heritage",
+        "Trivandrum’s famous temple; dress code applies for entry.",
+      ],
+      [
+        "Napier Museum",
+        "Museum",
+        "Indo-Saracenic architecture and art collections in the city.",
+      ],
+      [
+        "Varkala Cliff",
+        "Scenery",
+        "Dramatic laterite cliffs above the sea, an optional day trip.",
+      ],
+    ],
+    days: [
+      "Airport pickup, check in at Kovalam, evening at Lighthouse Beach.",
+      "Poovar estuary boat ride and a quiet beach afternoon.",
+      "Trivandrum city: temple, Napier Museum and shopping.",
+      "Ayurveda stop on the coast road, then airport or onward drop.",
+    ],
+  },
+  thekkady: {
+    name: "Thekkady Wildlife",
+    label: "Thekkady Wildlife — 2N/3D",
+    tag: "2 nights · 3 days",
+    price: "₹16,000",
+    tagline:
+      "Spice-scented roads and a lake where elephants come down to drink.",
+    facts: [
+      ["From Kochi", "≈165 km · 4.5 hrs"],
+      ["Reserve", "Periyar Tiger Reserve"],
+      ["Best time", "Oct – Mar"],
+      ["Pace", "Active, outdoors"],
+    ],
+    highlights: [
+      "Boat safari on Periyar Lake, with elephants and birds along the shore",
+      "Spice-garden walks where you see pepper, cardamom and clove growing",
+      "Cardamom-hill viewpoints on the drive in",
+      "Evening cultural shows in Kumily town",
+    ],
+    places: [
+      [
+        "Periyar Lake Boat Safari",
+        "Wildlife",
+        "Cruise the reservoir for elephants, deer, wild boar and birds.",
+      ],
+      [
+        "Spice Plantations",
+        "Plantation",
+        "Guided walks through pepper, cardamom, vanilla and coffee.",
+      ],
+      [
+        "Kumily Spice Market",
+        "Market",
+        "Fresh-ground spices, tea and Ayurveda oils to take home.",
+      ],
+      [
+        "Ramakkalmedu",
+        "Viewpoint",
+        "A windswept hilltop with views across to Tamil Nadu.",
+      ],
+      [
+        "Vandanmedu",
+        "Cardamom hills",
+        "Rolling cardamom and tea country, quiet and green.",
+      ],
+      [
+        "Kalaripayattu & Kathakali",
+        "Culture",
+        "Evening performances of Kerala’s martial art and classical dance.",
+      ],
+    ],
+    days: [
+      "Drive from Kochi through spice country, check in at Thekkady.",
+      "Early boat safari on Periyar Lake, spice plantation walk, Kumily market, evening show.",
+      "Ramakkalmedu or Vandanmedu viewpoint, return drive.",
+    ],
+  },
+  kochi: {
+    name: "Kochi Heritage",
+    label: "Kochi Heritage — Full day",
+    tag: "Full day",
+    price: "₹4,200",
+    tagline: "Portuguese, Dutch, Jewish and Chinese layers on one waterfront.",
+    facts: [
+      ["Starting point", "Anywhere in Kochi"],
+      ["Duration", "8 – 9 hrs"],
+      ["Best time", "Oct – Mar"],
+      ["Pace", "Walking + driving"],
+    ],
+    highlights: [
+      "Door-to-door pickup, with the car waiting at each stop",
+      "Old-town streets that are best explored on foot",
+      "Antique shops and spice warehouses in Jew Town",
+      "Sunset at the harbour, with seafood nearby",
+    ],
+    places: [
+      [
+        "Chinese Fishing Nets",
+        "Landmark",
+        "Cantilevered nets on the Fort Kochi shoreline, a symbol of the city.",
+      ],
+      [
+        "Mattancherry Palace",
+        "Heritage",
+        "The “Dutch Palace” with Kerala murals depicting the Ramayana.",
+      ],
+      [
+        "Jew Town & Paradesi Synagogue",
+        "Heritage",
+        "Antique lanes and one of the oldest synagogues in the Commonwealth.",
+      ],
+      [
+        "St. Francis Church",
+        "Heritage",
+        "One of the oldest European-built churches in India.",
+      ],
+      [
+        "Santa Cruz Basilica",
+        "Heritage",
+        "A Gothic-style basilica with a richly painted interior.",
+      ],
+      [
+        "Kathakali Performance",
+        "Culture",
+        "A make-up demonstration and live dance-drama in the evening.",
+      ],
+    ],
+    days: [
+      "Morning: Mattancherry Palace, Jew Town and synagogue.",
+      "Afternoon: St. Francis Church, Santa Cruz Basilica, Fort Kochi lanes.",
+      "Evening: Chinese fishing nets at sunset and harbour promenade.",
+    ],
+  },
+};
+var PLAN_ORDER = ["munnar", "alleppey", "kovalam", "thekkady", "kochi"];
+var selectedPlans = [];
+
+function planLabel(id) {
+  return DEST[id].label;
+}
+
+function togglePlan(id) {
+  var i = selectedPlans.indexOf(id);
+  if (i > -1) selectedPlans.splice(i, 1);
+  else selectedPlans.push(id);
+  syncPlans();
+}
+
+function syncPlans() {
+  document.querySelectorAll("[data-add]").forEach(function (b) {
+    var on = selectedPlans.indexOf(b.dataset.add) > -1;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.textContent = on ? "✓ In my plan" : "+ Add to plan";
+  });
+  document.querySelectorAll("#p-chips .chip").forEach(function (c) {
+    var on = selectedPlans.indexOf(c.dataset.id) > -1;
+    c.classList.toggle("on", on);
+    c.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  var dmAdd = document.getElementById("dm-add");
+  if (dmAdd && dmAdd.dataset.id) {
+    var inPlan = selectedPlans.indexOf(dmAdd.dataset.id) > -1;
+    dmAdd.textContent = inPlan ? "✓ In my plan" : "+ Add to my plan";
+    dmAdd.classList.toggle("on", inPlan);
+  }
+  document.body.classList.toggle("has-plans", selectedPlans.length > 0);
+  var tray = document.getElementById("plan-tray");
+  if (tray) {
+    tray.classList.toggle("show", selectedPlans.length > 0);
+    document.getElementById("tray-count").textContent =
+      selectedPlans.length +
+      (selectedPlans.length === 1 ? " plan selected" : " plans selected");
+    document.getElementById("tray-names").textContent = selectedPlans
+      .map(function (id) {
+        return DEST[id].name;
+      })
+      .join(" · ");
+  }
+}
+
+function goToBooking() {
+  var tab = document.querySelector('.tab[data-tab="package"]');
+  if (tab) tab.click();
+  var book = document.getElementById("book");
+  if (book) book.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// Chips in the booking form (multi-select)
+(function () {
+  var wrap = document.getElementById("p-chips");
+  if (!wrap) return;
+  PLAN_ORDER.forEach(function (id) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.dataset.id = id;
+    b.setAttribute("aria-pressed", "false");
+    b.textContent = DEST[id].label;
+    b.addEventListener("click", function () {
+      togglePlan(id);
+    });
+    wrap.appendChild(b);
+  });
+})();
+
+// Card buttons + whole-card click
+document.querySelectorAll(".pkg").forEach(function (card) {
+  var id = card.dataset.id;
+  card.addEventListener("click", function (e) {
+    var add = e.target.closest("[data-add]");
+    if (add) {
+      togglePlan(id);
+      return;
+    }
+    openDest(id, card.querySelector("[data-open]"));
+  });
+});
+
+// Tray buttons
+(function () {
+  var go = document.getElementById("tray-go");
+  var clr = document.getElementById("tray-clear");
+  if (go) go.addEventListener("click", goToBooking);
+  if (clr)
+    clr.addEventListener("click", function () {
+      selectedPlans = [];
+      syncPlans();
+    });
+})();
+
+// ---- Modal ----
+var dm = document.getElementById("dest-modal");
+var dmLastFocus = null;
+
+function openDest(id, trigger) {
+  var d = DEST[id];
+  if (!d || !dm) return;
+  dmLastFocus = trigger || document.activeElement;
+  var card = document.querySelector('.pkg[data-id="' + id + '"]');
+  var img = card && card.querySelector(".pkg-art img");
+  var artClass = card
+    ? card.querySelector(".pkg-art").className.replace("pkg-art", "").trim()
+    : "";
+
+  var facts = d.facts
+    .map(function (f) {
+      return (
+        "<div><span>" + f[0] + "</span><strong>" + f[1] + "</strong></div>"
+      );
+    })
+    .join("");
+  var highlights = d.highlights
+    .map(function (h) {
+      return "<li>" + h + "</li>";
+    })
+    .join("");
+  var places = d.places
+    .map(function (p, i) {
+      return (
+        '<article class="dm-place"><span class="dm-num">' +
+        (i + 1 < 10 ? "0" : "") +
+        (i + 1) +
+        '</span><span class="dm-type">' +
+        p[1] +
+        "</span><h4>" +
+        p[0] +
+        "</h4><p>" +
+        p[2] +
+        "</p></article>"
+      );
+    })
+    .join("");
+  var days = d.days
+    .map(function (t, i) {
+      return (
+        "<li><b>" +
+        (d.days.length > 1 ? "Day " + (i + 1) : "Itinerary") +
+        "</b><span>" +
+        t +
+        "</span></li>"
+      );
+    })
+    .join("");
+
+  dm.querySelector(".dm-panel").innerHTML =
+    '<button class="dm-close" type="button" id="dm-close" aria-label="Close">×</button>' +
+    '<div class="dm-hero ' +
+    artClass +
+    '">' +
+    (img
+      ? '<img src="' +
+        img.getAttribute("src") +
+        '" alt="" onerror="this.remove()">'
+      : "") +
+    '<div class="dm-hero-copy"><span class="dm-tag">' +
+    d.tag +
+    '</span><h2 id="dm-title">' +
+    d.name +
+    "</h2><p>" +
+    d.tagline +
+    "</p></div></div>" +
+    '<div class="dm-body">' +
+    '<div class="dm-facts">' +
+    facts +
+    "</div>" +
+    '<h3>Why this route</h3><ul class="dm-list">' +
+    highlights +
+    "</ul>" +
+    '<h3>Places you’ll see</h3><div class="dm-places">' +
+    places +
+    "</div>" +
+    '<h3>How the days run</h3><ol class="dm-days">' +
+    days +
+    "</ol>" +
+    "</div>" +
+    '<div class="dm-foot"><div class="dm-price"><small>From</small> <strong>' +
+    d.price +
+    "</strong><small> · car, driver, fuel &amp; tolls included</small></div>" +
+    '<div class="dm-actions"><button type="button" class="add-btn" id="dm-add" data-id="' +
+    id +
+    '"></button>' +
+    '<button type="button" class="btn btn-gold" id="dm-book">Reserve this plan</button></div></div>';
+
+  document.getElementById("dm-close").addEventListener("click", closeDest);
+  document.getElementById("dm-add").addEventListener("click", function () {
+    togglePlan(id);
+  });
+  document.getElementById("dm-book").addEventListener("click", function () {
+    if (selectedPlans.indexOf(id) === -1) selectedPlans.push(id);
+    syncPlans();
+    closeDest(true);
+    goToBooking();
+  });
+
+  dm.hidden = false;
+  document.body.classList.add("modal-open");
+  dm.querySelector(".dm-panel").scrollTop = 0;
+  syncPlans();
+  document.getElementById("dm-close").focus();
+}
+
+function closeDest(skipFocus) {
+  if (!dm || dm.hidden) return;
+  dm.hidden = true;
+  document.body.classList.remove("modal-open");
+  if (skipFocus !== true && dmLastFocus && dmLastFocus.focus)
+    dmLastFocus.focus();
+}
+
+if (dm) {
+  dm.addEventListener("click", function (e) {
+    if (e.target === dm) closeDest();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeDest();
+    if (e.key === "Tab" && !dm.hidden) {
+      var f = dm.querySelectorAll("button");
+      if (!f.length) return;
+      var first = f[0],
+        last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+}
+syncPlans();
+
+// ============================================================
+// Scroll-drawn trail + heading squiggles
+// ============================================================
+(function () {
+  var main = document.getElementById("top");
+  if (!main) return;
+  var NS = "http://www.w3.org/2000/svg";
+  var svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("class", "trail");
+  svg.setAttribute("aria-hidden", "true");
+  var base = document.createElementNS(NS, "path");
+  base.setAttribute("class", "trail-base");
+  var line = document.createElementNS(NS, "path");
+  line.setAttribute("class", "trail-line");
+  svg.appendChild(base);
+  svg.appendChild(line);
+  main.appendChild(svg);
+  var dot = document.createElement("span");
+  dot.className = "trail-dot";
+  dot.setAttribute("aria-hidden", "true");
+  main.appendChild(dot);
+
+  var len = 0,
+    y0 = 0,
+    y1 = 0,
+    ticking = false,
+    timer = null;
+
+  function build() {
+    var W = main.offsetWidth,
+      H = main.offsetHeight;
+    svg.setAttribute("width", W);
+    svg.setAttribute("height", H);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    // Swings between the page margins, one bend per section
+    var P = [
+      [0.5, 0.1],
+      [0.95, 0.2],
+      [0.05, 0.34],
+      [0.95, 0.48],
+      [0.05, 0.63],
+      [0.95, 0.78],
+      [0.5, 0.93],
+    ];
+    var d = "M" + P[0][0] * W + " " + P[0][1] * H;
+    for (var i = 1; i < P.length; i++) {
+      var a = P[i - 1],
+        b = P[i],
+        my = ((a[1] + b[1]) / 2) * H;
+      d +=
+        " C" +
+        a[0] * W +
+        " " +
+        my +
+        " " +
+        b[0] * W +
+        " " +
+        my +
+        " " +
+        b[0] * W +
+        " " +
+        b[1] * H;
+    }
+    base.setAttribute("d", d);
+    line.setAttribute("d", d);
+    len = line.getTotalLength();
+    y0 = P[0][1] * H;
+    y1 = P[P.length - 1][1] * H;
+    line.style.strokeDasharray = len;
+    update();
+  }
+
+  // Find how far along the path we are for a given page y (the path only moves downward)
+  function lengthAtY(target) {
+    var lo = 0,
+      hi = len;
+    for (var i = 0; i < 18; i++) {
+      var mid = (lo + hi) / 2;
+      if (line.getPointAtLength(mid).y < target) lo = mid;
+      else hi = mid;
+    }
+    return hi;
+  }
+
+  function update() {
+    ticking = false;
+    if (!len) return;
+    if (prefersReducedMotion) {
+      line.style.strokeDashoffset = 0;
+      dot.style.opacity = 0;
+      return;
+    }
+    var r = main.getBoundingClientRect();
+    var target = Math.min(Math.max(window.innerHeight * 0.65 - r.top, y0), y1);
+    var L = lengthAtY(target);
+    line.style.strokeDashoffset = len - L;
+    var pt = line.getPointAtLength(L);
+    dot.style.transform = "translate(" + pt.x + "px," + pt.y + "px)";
+    dot.style.opacity = target <= y0 + 2 || target >= y1 - 2 ? 0 : 1;
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    },
+    { passive: true }
+  );
+  window.addEventListener("resize", function () {
+    clearTimeout(timer);
+    timer = setTimeout(build, 150);
+  });
+  window.addEventListener("load", build);
+  build();
+
+  // Hand-drawn squiggle under section headings that draws itself on entry
+  document.querySelectorAll(".head h2, .story h2").forEach(function (h) {
+    h.insertAdjacentHTML(
+      "afterend",
+      '<svg class="squiggle" viewBox="0 0 220 14" aria-hidden="true"><path pathLength="1" d="M2 9 C 30 0, 50 14, 80 7 S 140 0, 170 8 S 205 12, 218 5"/></svg>'
+    );
+  });
+  var squiggles = document.querySelectorAll(".squiggle");
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    var sio = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add("draw");
+            sio.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.6 }
+    );
+    squiggles.forEach(function (s) {
+      sio.observe(s);
+    });
+  } else {
+    squiggles.forEach(function (s) {
+      s.classList.add("draw");
+    });
+  }
+})();
+
+// ============================================================
+// Card hover effects
+//  - Packages: gold outline draws around the arch, a glow follows the cursor,
+//    and an "Explore" lens trails the pointer over the photo
+//  - Fleet: a dashed road runs under the car on hover
+// ============================================================
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var canHover =
+    window.matchMedia && window.matchMedia("(hover: hover)").matches;
+
+  function archPath(w, h) {
+    var i = 9,
+      R = (w - 2 * i) / 2,
+      b = h - i;
+    return (
+      "M" +
+      i +
+      " " +
+      (b - 14) +
+      " L" +
+      i +
+      " " +
+      (i + R) +
+      " A" +
+      R +
+      " " +
+      R +
+      " 0 0 1 " +
+      (w - i) +
+      " " +
+      (i + R) +
+      " L" +
+      (w - i) +
+      " " +
+      (b - 14) +
+      " Q" +
+      (w - i) +
+      " " +
+      b +
+      " " +
+      (w - i - 14) +
+      " " +
+      b +
+      " L" +
+      (i + 14) +
+      " " +
+      b +
+      " Q" +
+      i +
+      " " +
+      b +
+      " " +
+      i +
+      " " +
+      (b - 14) +
+      " Z"
+    );
+  }
+
+  document.querySelectorAll(".pkg").forEach(function (card) {
+    var art = card.querySelector(".pkg-art");
+    if (!art) return;
+
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "pkg-ring");
+    svg.setAttribute("aria-hidden", "true");
+    var path = document.createElementNS(NS, "path");
+    svg.appendChild(path);
+    art.appendChild(svg);
+
+    var glow = document.createElement("span");
+    glow.className = "pkg-glow";
+    glow.setAttribute("aria-hidden", "true");
+    card.appendChild(glow);
+
+    var lens = document.createElement("span");
+    lens.className = "pkg-lens";
+    lens.setAttribute("aria-hidden", "true");
+    lens.innerHTML = "<i>Explore</i>";
+    art.appendChild(lens);
+
+    var size = "";
+    function fit() {
+      var w = art.offsetWidth,
+        h = art.offsetHeight;
+      if (w + "x" + h === size) return;
+      size = w + "x" + h;
+      svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+      path.setAttribute("d", archPath(w, h));
+      var L = path.getTotalLength();
+      path.style.strokeDasharray = L;
+      path.style.setProperty("--len", L);
+    }
+
+    card.addEventListener("mouseenter", fit);
+    card.addEventListener("focusin", fit);
+
+    if (canHover && !prefersReducedMotion) {
+      var raf = null;
+      card.addEventListener("mousemove", function (e) {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = null;
+          var c = card.getBoundingClientRect();
+          card.style.setProperty("--mx", e.clientX - c.left + "px");
+          card.style.setProperty("--my", e.clientY - c.top + "px");
+          var a = art.getBoundingClientRect();
+          lens.style.setProperty("--lx", e.clientX - a.left + "px");
+          lens.style.setProperty("--ly", e.clientY - a.top + "px");
+        });
+      });
+    }
+  });
+
+  document.querySelectorAll(".fleet-stage").forEach(function (stage) {
+    var road = document.createElement("span");
+    road.className = "road";
+    road.setAttribute("aria-hidden", "true");
+    stage.appendChild(road);
+  });
+})();
+
+// ============================================================
+// Preloader, offer ribbon, floating buttons, fare estimate,
+// reviews carousel, rise-in for new sections
+// ============================================================
+(function () {
+  // ---- Preloader: wave logo draws, then fades once the page has loaded ----
+  var pre = document.getElementById("preloader");
+  if (pre) {
+    var started = Date.now();
+    var hidePre = function () {
+      if (pre.classList.contains("done")) return;
+      var wait = Math.max(0, 900 - (Date.now() - started));
+      setTimeout(function () {
+        pre.classList.add("done");
+        setTimeout(function () {
+          if (pre.parentNode) pre.parentNode.removeChild(pre);
+        }, 700);
+      }, wait);
+    };
+    if (document.readyState === "complete") hidePre();
+    else window.addEventListener("load", hidePre);
+    setTimeout(hidePre, 4000); // never trap the visitor behind it
+  }
+
+  // ---- Offer ribbon ----
+  var ribbon = document.getElementById("ribbon");
+  var ribbonX = document.getElementById("ribbon-x");
+  try {
+    if (sessionStorage.getItem("kayal-ribbon") === "off" && ribbon)
+      ribbon.remove();
+  } catch (e) {}
+  if (ribbon && ribbonX) {
+    ribbonX.addEventListener("click", function () {
+      ribbon.classList.add("gone");
+      setTimeout(function () {
+        ribbon.remove();
+        window.dispatchEvent(new Event("resize"));
+      }, 400);
+      try {
+        sessionStorage.setItem("kayal-ribbon", "off");
+      } catch (e) {}
+    });
+  }
+
+  // ---- Floating WhatsApp button uses the same business number ----
+  var wa = document.getElementById("fab-wa");
+  if (wa && typeof WHATSAPP_BUSINESS_NUMBER !== "undefined") {
+    wa.href =
+      "https://wa.me/" +
+      WHATSAPP_BUSINESS_NUMBER +
+      "?text=" +
+      encodeURIComponent("Hi Kayal, I’d like to plan a trip in Kerala.");
+  }
+  var fab = document.getElementById("fab");
+  if (fab) {
+    var fabCheck = function () {
+      fab.classList.toggle("show", window.scrollY > 320);
+    };
+    window.addEventListener("scroll", fabCheck, { passive: true });
+    fabCheck();
+  }
+
+  // ---- Fare estimator (EDIT these rates to match your real pricing) ----
+  // Order matches the car dropdown: Sedan, SUV, Luxury sedan, Tempo Traveller
+  var RATE_PER_KM = [13, 19, 30, 24];
+  var MIN_FARE = [800, 1200, 2000, 1800];
+  var route = document.getElementById("t-route");
+  var kmField = document.getElementById("km-field");
+  var kmInput = document.getElementById("t-km");
+  var car = document.getElementById("t-car");
+  var out = document.getElementById("t-est");
+  var pick = document.getElementById("t-pickup");
+  var drop = document.getElementById("t-drop");
+
+  function estimate() {
+    if (!route || !out) return;
+    var km = 0;
+    if (route.value === "custom") km = parseFloat(kmInput.value) || 0;
+    else if (route.value) km = parseFloat(route.value.split("|")[2]) || 0;
+    if (!km) {
+      window.kayalEstimate = "";
+      out.textContent = "Pick a route and a car to see an indicative fare.";
+      out.classList.remove("has");
+      return;
+    }
+    var i = car.selectedIndex;
+    var fare = Math.max(MIN_FARE[i], km * RATE_PER_KM[i]);
+    fare = Math.round(fare / 50) * 50;
+    var txt = "₹" + fare.toLocaleString("en-IN");
+    window.kayalEstimate = "about " + txt + " one way (indicative)";
+    out.innerHTML =
+      "Estimated fare <strong>≈ " +
+      txt +
+      "</strong> one way · fuel &amp; tolls included. Final fare confirmed at booking.";
+    out.classList.add("has");
+  }
+  if (route) {
+    route.addEventListener("change", function () {
+      kmField.hidden = route.value !== "custom";
+      if (route.value && route.value !== "custom") {
+        var p = route.value.split("|");
+        pick.value = p[0];
+        drop.value = p[1];
+      }
+      estimate();
+    });
+    kmInput.addEventListener("input", estimate);
+    car.addEventListener("change", estimate);
+  }
+
+  // ---- Reviews carousel ----
+  var rv = document.getElementById("rv");
+  if (rv) {
+    var slides = rv.querySelectorAll(".rv-slide");
+    var dots = document.getElementById("rv-dots");
+    var idx = 0,
+      timer = null,
+      paused = false;
+    slides.forEach(function (_, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "rv-dot";
+      b.setAttribute("aria-label", "Show review " + (i + 1));
+      b.addEventListener("click", function () {
+        show(i);
+        restart();
+      });
+      dots.appendChild(b);
+    });
+    function show(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) {
+        s.classList.toggle("active", i === idx);
+      });
+      dots.querySelectorAll(".rv-dot").forEach(function (d, i) {
+        d.classList.toggle("on", i === idx);
+        d.setAttribute("aria-current", i === idx ? "true" : "false");
+      });
+    }
+    function restart() {
+      clearInterval(timer);
+      if (!prefersReducedMotion)
+        timer = setInterval(function () {
+          if (!paused) show(idx + 1);
+        }, 6500);
+    }
+    document.getElementById("rv-prev").addEventListener("click", function () {
+      show(idx - 1);
+      restart();
+    });
+    document.getElementById("rv-next").addEventListener("click", function () {
+      show(idx + 1);
+      restart();
+    });
+    rv.addEventListener("mouseenter", function () {
+      paused = true;
+    });
+    rv.addEventListener("mouseleave", function () {
+      paused = false;
+    });
+    rv.addEventListener("focusin", function () {
+      paused = true;
+    });
+    rv.addEventListener("focusout", function () {
+      paused = false;
+    });
+    var sx = null;
+    rv.addEventListener(
+      "touchstart",
+      function (e) {
+        sx = e.touches[0].clientX;
+      },
+      { passive: true }
+    );
+    rv.addEventListener("touchend", function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 40) {
+        show(idx + (dx < 0 ? 1 : -1));
+        restart();
+      }
+      sx = null;
+    });
+    show(0);
+    restart();
+  }
+
+  // ---- Rise-in + line draw for the new sections ----
+  var rise = document.querySelectorAll("[data-rise]");
+  var stepsLine = document.querySelector(".steps-line");
+  var targets = Array.prototype.slice.call(rise);
+  if (stepsLine) targets.push(stepsLine);
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    var rio = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add("in-view");
+            rio.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    targets.forEach(function (el, i) {
+      if (el.hasAttribute("data-rise"))
+        el.style.transitionDelay = (i % 3) * 110 + "ms";
+      rio.observe(el);
+    });
+  } else {
+    targets.forEach(function (el) {
+      el.classList.add("in-view");
+    });
+  }
+
+  // FAQ open/close changes page height, so let the scroll trail re-measure
+  document.querySelectorAll(".faq-item").forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      setTimeout(function () {
+        window.dispatchEvent(new Event("resize"));
+      }, 60);
+    });
+  });
+})();
+
+// ============================================================
+// First-visit offers: dialog-style pages that flip away one by one
+// ============================================================
+(function () {
+  var box = document.getElementById("offers");
+  if (!box) return;
+  var pages = Array.prototype.slice.call(box.querySelectorAll(".offer-page"));
+  var dots = document.getElementById("offer-dots");
+  var cur = 0,
+    busy = false,
+    lastFocus = null,
+    isOpen = false;
+
+  pages.forEach(function (p, i) {
+    p.querySelector(".offer-count").textContent =
+      "Offer " + (i + 1) + " of " + pages.length;
+    var d = document.createElement("span");
+    d.className = "offer-dot";
+    dots.appendChild(d);
+  });
+  var dotEls = dots.querySelectorAll(".offer-dot");
+
+  function paint() {
+    pages.forEach(function (p, i) {
+      p.classList.toggle("top", i === cur);
+      p.classList.toggle("peek", i === cur + 1);
+      p.setAttribute("aria-hidden", i === cur ? "false" : "true");
+      var nx = p.querySelector(".offer-next");
+      nx.textContent = i === pages.length - 1 ? "Close" : "Next offer →";
+      p.querySelectorAll("button").forEach(function (b) {
+        b.tabIndex = i === cur ? 0 : -1;
+      });
+    });
+    dotEls.forEach(function (d, i) {
+      d.classList.toggle("on", i === cur);
+    });
+  }
+
+  function focusTop() {
+    var b = pages[cur].querySelector(".btn");
+    if (b) b.focus();
+  }
+
+  function openOffers(trigger) {
+    if (isOpen) return;
+    isOpen = true;
+    lastFocus = trigger || document.activeElement;
+    pages.forEach(function (p) {
+      p.classList.remove("flipped", "gone");
+    });
+    cur = 0;
+    busy = false;
+    box.hidden = false;
+    box.classList.remove("closing");
+    document.body.classList.add("modal-open");
+    paint();
+    setTimeout(focusTop, 60);
+  }
+
+  function closeAll() {
+    if (!isOpen) return;
+    isOpen = false;
+    box.classList.add("closing");
+    setTimeout(function () {
+      box.hidden = true;
+      box.classList.remove("closing");
+      document.body.classList.remove("modal-open");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }, 450);
+  }
+
+  // Flip the current page away like a turning page, then reveal the next one
+  function flipNext() {
+    if (busy || !isOpen) return;
+    var page = pages[cur];
+    if (cur === pages.length - 1) {
+      closeAll();
+      return;
+    }
+    busy = true;
+    page.classList.add("flipped");
+    setTimeout(
+      function () {
+        cur += 1;
+        paint();
+      },
+      prefersReducedMotion ? 0 : 320
+    );
+    setTimeout(
+      function () {
+        page.classList.add("gone");
+        busy = false;
+        focusTop();
+      },
+      prefersReducedMotion ? 200 : 950
+    );
+  }
+
+  pages.forEach(function (p) {
+    p.querySelector(".offer-next").addEventListener("click", flipNext);
+    p.querySelector(".offer-x").addEventListener("click", flipNext);
+    var go = p.querySelector("[data-action]");
+    go.addEventListener("click", function () {
+      if (go.dataset.action === "packages") {
+        closeAll();
+        var pk = document.getElementById("packages");
+        if (pk)
+          setTimeout(function () {
+            pk.scrollIntoView({ behavior: "smooth" });
+          }, 480);
+      } else {
+        var text = "Hi Kayal, I’d like to claim this offer: " + p.dataset.offer;
+        window.open(
+          "https://wa.me/" +
+            WHATSAPP_BUSINESS_NUMBER +
+            "?text=" +
+            encodeURIComponent(text),
+          "_blank"
+        );
+        closeAll();
+      }
+    });
+  });
+  document.getElementById("offer-skip").addEventListener("click", closeAll);
+  box.addEventListener("click", function (e) {
+    if (e.target === box) closeAll();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!isOpen) return;
+    if (e.key === "Escape") {
+      closeAll();
+      return;
+    }
+    if (e.key === "Tab") {
+      var f = Array.prototype.slice
+        .call(pages[cur].querySelectorAll("button"))
+        .concat(document.getElementById("offer-skip"));
+      var first = f[0],
+        last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  document.querySelectorAll("[data-open-offers]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      openOffers(a);
+    });
+  });
+
+  // Show once, on the visitor's first visit. Add ?offers to the address to force it (handy for testing).
+  // Timed from DOMContentLoaded, not "load", so slow images or fonts can't delay it.
+  var seen = false;
+  try {
+    seen = localStorage.getItem("kayal-offers-seen") === "1";
+  } catch (e) {}
+  var forced = /[?&]offers(\b|=)/.test(location.search);
+  if (!seen || forced) {
+    var launch = function () {
+      setTimeout(function () {
+        openOffers(null);
+        try {
+          localStorage.setItem("kayal-offers-seen", "1");
+        } catch (e) {}
+      }, 2200);
+    };
+    if (document.readyState === "loading")
+      document.addEventListener("DOMContentLoaded", launch);
+    else launch();
+  }
 })();
