@@ -3,26 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Urban Cabs — Kerala, Chauffeured</title>
+<title>Kayal — Kerala, Chauffeured</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-  <!-- google search verification --> 
-  <meta name="google-site-verification" content="R-SHiugMUBb0_GUMqrOgNwIX_E6ATP0AJtIbn6kDp38" /> 
-  <!-- Keywords internal site search will index --> 
-  <meta name="keywords" content="kerala packages, taxi near me, cab service near me, taxi service, cab service, taxi number, airport taxi, airport transfer service, 24 hour taxi, executive taxi, luxury cab service, cheap taxi service, affordable cab service, taxi booking, cab booking online, book a taxi online, taxi company, kerala taxi packages, taxi service in kerala, cebu airport taxi kerala, kochi airport taxi package, tourist taxi kerala, outstation cab kerala, munnar taxi package, alleppey houseboat taxi package, kerala tour taxi with driver, family taxi package kerala, budget cab package kerala, taxi with luggage carrier kerala, large family cab kerala, tempo traveller rental, keralataxi near me, cab service near me, taxi service, cab service, taxi number, airport taxi, airport transfer service, 24 hour taxi, executive taxi, luxury cab service, cheap taxi service, affordable cab service, taxi booking, cab booking online, book a taxi online, taxi company">
-
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Kayal — private chauffeured cars and tour packages across Kerala. Airport transfers, Munnar, Alleppey, Kovalam, Thekkady and Kochi heritage trips with one fare agreed up front.">
+<meta name="theme-color" content="#0B3B36">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- Social preview: replace your-domain.com with your real domain so WhatsApp / Instagram can load the image -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kayal — Kerala, Chauffeured">
+<meta property="og:description" content="Private cars and drivers for airport runs, backwater drives and hill roads across Kerala.">
+<meta property="og:image" content="https://your-domain.com/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TravelAgency","name":"Kayal Travels","description":"Chauffeured cars and tour packages across Kerala.","telephone":"+91-484-123-4567","email":"book@kayal.travel","address":{"@type":"PostalAddress","addressLocality":"Fort Kochi","addressRegion":"Kerala","addressCountry":"IN"},"areaServed":"Kerala, India"}
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<div class="preloader" id="preloader" aria-hidden="true">
+  <svg viewBox="0 0 44 44" width="64" height="64"><path pathLength="1" d="M6 27c5-3 9-3 13 0s9 3 13 0"/><path pathLength="1" d="M22 8v15"/><path pathLength="1" d="M13 16c4 3 14 3 18 0"/></svg>
+  <span>Kayal</span>
+</div>
+
 <header id="site-header">
+  <div class="ribbon" id="ribbon">
+    <p><strong>Christmas &amp; New Year trips</strong> — hill and backwater dates fill early. <a href="#offers" data-open-offers>View offers</a></p>
+    <button type="button" class="ribbon-x" id="ribbon-x" aria-label="Dismiss">×</button>
+  </div>
   <div class="wrap nav">
     <a class="brand" href="#top">
       <svg viewBox="0 0 44 44" width="30" height="30"><path d="M6 27c5-3 9-3 13 0s9 3 13 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M22 8v15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M13 16c4 3 14 3 18 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <span>Urban Cabs</span>
+      <span>Kayal</span>
     </a>
     <nav class="nav-links">
-      <a href="#packages">Packages</a><a href="#fleet">Fleet</a><a href="#story">The Urban Cabs Way</a><a href="#contact">Contact</a>
+      <a href="#packages">Packages</a><a href="#fleet">Fleet</a><a href="#story">The Kayal Way</a><a href="#contact">Contact</a>
     </nav>
     <div style="display:flex; align-items:center;">
       <a class="nav-cta" href="#book">Reserve a car</a>
@@ -103,15 +119,30 @@
               <select id="t-car"><option>Sedan — Dzire / Etios</option><option>SUV — Innova Crysta</option><option>Luxury Sedan — Camry</option><option>Tempo Traveller · 12 seat</option></select>
             </label>
           </div>
+          <div class="estimator">
+            <label class="field"><span>Popular route</span>
+              <select id="t-route">
+                <option value="">Choose a route (optional)</option>
+                <option value="Cochin International Airport|Fort Kochi|40">Airport → Fort Kochi · ≈40 km</option>
+                <option value="Cochin International Airport|Ernakulam city|30">Airport → Ernakulam city · ≈30 km</option>
+                <option value="Cochin International Airport|Kumarakom|75">Airport → Kumarakom · ≈75 km</option>
+                <option value="Cochin International Airport|Alleppey|85">Airport → Alleppey · ≈85 km</option>
+                <option value="Cochin International Airport|Munnar|110">Airport → Munnar · ≈110 km</option>
+                <option value="Cochin International Airport|Thekkady|150">Airport → Thekkady · ≈150 km</option>
+                <option value="Kochi|Trivandrum|200">Kochi → Trivandrum · ≈200 km</option>
+                <option value="custom">Other — enter distance</option>
+              </select>
+            </label>
+            <label class="field" id="km-field" hidden><span>Distance (km)</span><input id="t-km" type="number" min="1" placeholder="e.g. 60"></label>
+            <p class="est-out" id="t-est" aria-live="polite">Pick a route and a car to see an indicative fare.</p>
+          </div>
           <button class="btn btn-dark submit" data-form="transfer">Check availability</button>
           <p class="confirm" id="confirm-transfer"></p>
         </div>
 
         <div class="panel" id="panel-package">
           <div class="grid">
-            <label class="field"><span>Package</span>
-              <select id="p-pkg"><option>Munnar Hills — 2N/3D</option><option>Alleppey Backwaters — 1N/2D</option><option>Kovalam Coast — 3N/4D</option><option>Thekkady Wildlife — 2N/3D</option><option>Kochi Heritage — Full day</option></select>
-            </label>
+            <div class="field field-wide"><span>Plans — pick one or several</span><div class="chips" id="p-chips"></div></div>
             <label class="field"><span>Start date</span><input id="p-date" type="date"></label>
             <label class="field"><span>Travellers</span><input id="p-pax" type="number" min="1" value="2"></label>
             <label class="field"><span>Car</span>
@@ -130,57 +161,57 @@
       <div class="head">
         <p class="kicker">Curated routes</p>
         <h2>Five ways to see Kerala <em>properly</em>.</h2>
-        <p>Car, driver, fuel and tolls included. Pace set by you.</p>
+        <p>Car, driver, fuel and tolls included. Tap a plan to explore it, or add several to build one trip.</p>
       </div>
       <div class="pkg-row">
 
-        <article class="pkg">
+        <article class="pkg" data-id="munnar">
           <div class="pkg-art a-hills"><img src="https://imaggeo.egu.eu/media/uploads/2018/02/13/12680/acd6a98653df5eaaa51c15ff54786de9b444903b10ec5555fe0e59a790e1d421.jpg" alt="Tea plantations in the hills of Munnar" loading="lazy"><span class="photo-credit">Photo: Anya Schlich-Davies, CC BY 3.0</span></div>
           <div class="pkg-body">
             <span class="tag">2N · 3D</span>
             <h3>Munnar Hills</h3>
             <p>Ghat roads through tea gardens, a spice-estate stop, sunrise at Top Station.</p>
-            <div class="pkg-foot"><span class="price">₹14,500</span><a href="#book">Reserve →</a></div>
+            <div class="pkg-foot"><button type="button" class="link-btn" data-open>Explore →</button><button type="button" class="add-btn" data-add="munnar" aria-pressed="false">+ Add to plan</button></div>
           </div>
         </article>
 
-        <article class="pkg">
-          <div class="pkg-art a-water"><img src="alleppey.png" alt="Houseboats on the Alleppey backwaters" loading="lazy"></div>
+        <article class="pkg" data-id="alleppey">
+          <div class="pkg-art a-water"><img src="images/alleppey.png" alt="Houseboats on the Alleppey backwaters" loading="lazy"></div>
           <div class="pkg-body">
             <span class="tag">1N · 2D</span>
             <h3>Alleppey Backwaters</h3>
             <p>Timed transfer to your houseboat check-in and back, no waiting on either end.</p>
-            <div class="pkg-foot"><span class="price">₹6,800</span><a href="#book">Reserve →</a></div>
+            <div class="pkg-foot"><button type="button" class="link-btn" data-open>Explore →</button><button type="button" class="add-btn" data-add="alleppey" aria-pressed="false">+ Add to plan</button></div>
           </div>
         </article>
 
-        <article class="pkg">
-          <div class="pkg-art a-coast"><img src="kovalam.png" alt="Kovalam lighthouse and coastline" loading="lazy"></div>
+        <article class="pkg" data-id="kovalam">
+          <div class="pkg-art a-coast"><img src="images/kovalam.png" alt="Kovalam lighthouse and coastline" loading="lazy"></div>
           <div class="pkg-body">
             <span class="tag">3N · 4D</span>
             <h3>Kovalam Coast</h3>
             <p>Lighthouse Beach, Poovar's quiet backwaters, an Ayurveda stop on the coast road.</p>
-            <div class="pkg-foot"><span class="price">₹21,200</span><a href="#book">Reserve →</a></div>
+            <div class="pkg-foot"><button type="button" class="link-btn" data-open>Explore →</button><button type="button" class="add-btn" data-add="kovalam" aria-pressed="false">+ Add to plan</button></div>
           </div>
         </article>
 
-        <article class="pkg">
-          <div class="pkg-art a-wild"><img src="thekkady.png" alt="Elephants by the water at Thekkady" loading="lazy"></div>
+        <article class="pkg" data-id="thekkady">
+          <div class="pkg-art a-wild"><img src="images/thekkady.png" alt="Elephants by the water at Thekkady" loading="lazy"></div>
           <div class="pkg-body">
             <span class="tag">2N · 3D</span>
             <h3>Thekkady Wildlife</h3>
             <p>Spice-town roads, a boat safari on Periyar Lake, cardamom-hill viewpoints.</p>
-            <div class="pkg-foot"><span class="price">₹16,000</span><a href="#book">Reserve →</a></div>
+            <div class="pkg-foot"><button type="button" class="link-btn" data-open>Explore →</button><button type="button" class="add-btn" data-add="thekkady" aria-pressed="false">+ Add to plan</button></div>
           </div>
         </article>
 
-        <article class="pkg">
-          <div class="pkg-art a-heritage"><img src="kochi.png" alt="Chinese fishing nets at sunset, Fort Kochi" loading="lazy"></div>
+        <article class="pkg" data-id="kochi">
+          <div class="pkg-art a-heritage"><img src="images/kochi.png" alt="Chinese fishing nets at sunset, Fort Kochi" loading="lazy"></div>
           <div class="pkg-body">
             <span class="tag">Full day</span>
             <h3>Kochi Heritage</h3>
             <p>Chinese fishing nets, the Dutch Palace, Jew Town, sunset at the harbour.</p>
-            <div class="pkg-foot"><span class="price">₹4,200</span><a href="#book">Reserve →</a></div>
+            <div class="pkg-foot"><button type="button" class="link-btn" data-open>Explore →</button><button type="button" class="add-btn" data-add="kochi" aria-pressed="false">+ Add to plan</button></div>
           </div>
         </article>
 
@@ -196,29 +227,46 @@
       </div>
       <div class="fleet-row">
         <div class="fleet-item">
-          <div class="fleet-stage"><img src="dzire.png" alt="Maruti Suzuki Dzire" loading="lazy"></div>
+          <div class="fleet-stage"><img src="images/dzire.png" alt="Maruti Suzuki Dzire" loading="lazy"></div>
           <h4>Dzire</h4><p>Sedan — up to 3</p>
         </div>
         <div class="fleet-item">
-          <div class="fleet-stage"><img src="etios.png" alt="Toyota Etios" loading="lazy"></div>
+          <div class="fleet-stage"><img src="images/etios.png" alt="Toyota Etios" loading="lazy"></div>
           <h4>Etios</h4><p>Sedan — up to 3</p>
         </div>
         <div class="fleet-item">
-          <div class="fleet-stage"><img src="innova.png" alt="Toyota Innova" loading="lazy"></div>
+          <div class="fleet-stage"><img src="images/innova.png" alt="Toyota Innova" loading="lazy"></div>
           <h4>Innova</h4><p>SUV — up to 6</p>
         </div>
         <div class="fleet-item">
-          <div class="fleet-stage"><img src="crysta.png" alt="Toyota Innova Crysta" loading="lazy"></div>
+          <div class="fleet-stage"><img src="images/crysta.png" alt="Toyota Innova Crysta" loading="lazy"></div>
           <h4>Innova Crysta</h4><p>SUV — up to 6</p>
         </div>
         <div class="fleet-item accent">
-          <div class="fleet-stage"><img src="camry.png" alt="Toyota Camry" loading="lazy"></div>
+          <div class="fleet-stage"><img src="images/camry.png" alt="Toyota Camry" loading="lazy"></div>
           <h4>Camry</h4><p>Luxury sedan, chauffeured — up to 3</p>
         </div>
         <div class="fleet-item">
-          <div class="fleet-stage"><img src="tempo.png" alt="Force Tempo Traveller" loading="lazy"></div>
+          <div class="fleet-stage"><img src="images/tempo.png" alt="Force Tempo Traveller" loading="lazy"></div>
           <h4>Tempo Traveller</h4><p>Up to 12, generous luggage room</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Simple by design</p>
+        <h2>Booked in three easy steps.</h2>
+      </div>
+      <div class="steps-wrap">
+        <svg class="steps-line" viewBox="0 0 1000 40" aria-hidden="true"><path pathLength="1" d="M60 22 C 200 -6, 300 46, 500 20 S 800 -4, 940 22"/></svg>
+        <ol class="steps">
+          <li class="step" data-rise><span class="step-num">1</span><h3>Choose your plan</h3><p>Pick a transfer or a package — add as many plans as you like — and choose your car.</p></li>
+          <li class="step" data-rise><span class="step-num">2</span><h3>Confirm on WhatsApp</h3><p>Your request opens in WhatsApp. Hit send and we confirm the fare and your driver.</p></li>
+          <li class="step" data-rise><span class="step-num">3</span><h3>Meet your driver</h3><p>Your chauffeur arrives on time, briefed on your route. Fuel and tolls are already covered.</p></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -228,9 +276,9 @@
       <div class="story-art arch a-story">
       </div>
       <div>
-        <p class="kicker">The Urban Cabs way</p>
+        <p class="kicker">The Kayal way</p>
         <h2>Eleven years of knowing which turn comes next.</h2>
-        <p>Urban Cabs means backwater — the quiet, unhurried kind of travel we build every route around. Our drivers are local to the routes they run, background-checked, and briefed on your plan before the wheels turn. One fare, agreed before you leave, covers fuel and tolls both ways.</p>
+        <p>Kayal means backwater — the quiet, unhurried kind of travel we build every route around. Our drivers are local to the routes they run, background-checked, and briefed on your plan before the wheels turn. One fare, agreed before you leave, covers fuel and tolls both ways.</p>
         <div class="stats">
           <div><strong>11 yrs</strong><span>on Kerala's roads</span></div>
           <div><strong>40+</strong><span>chauffeurs on call</span></div>
@@ -240,10 +288,53 @@
     </div>
   </section>
 
-  <section class="quote">
+  <!-- SAMPLE CONTENT: replace the driver names, details and reviews below with your real ones -->
+  <section id="drivers" class="drivers">
     <div class="wrap">
-      <blockquote>“Our driver knew exactly when to stop for the view and when to push on before the light went. It felt arranged by someone who actually knows the road.”</blockquote>
-      <cite>— A Urban Cabs guest, Alleppey route</cite>
+      <div class="head">
+        <p class="kicker">Your chauffeurs</p>
+        <h2>Local drivers, <em>briefed</em> before you arrive.</h2>
+      </div>
+      <div class="driver-row">
+        <article class="driver" data-rise><span class="avatar">S</span><h3>Sajan</h3><p class="d-meta">14 yrs driving · Munnar &amp; Thekkady</p><p class="d-lang">Malayalam · English · Tamil</p></article>
+        <article class="driver" data-rise><span class="avatar">B</span><h3>Biju</h3><p class="d-meta">11 yrs driving · Airport &amp; Alleppey</p><p class="d-lang">Malayalam · English · Hindi</p></article>
+        <article class="driver" data-rise><span class="avatar">J</span><h3>Joseph</h3><p class="d-meta">9 yrs driving · Kochi &amp; Kovalam</p><p class="d-lang">Malayalam · English · Hindi</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <p class="kicker">Kind words</p>
+      <h2>Guests on the road with Kayal</h2>
+      <div class="rv" id="rv" role="region" aria-roledescription="carousel" aria-label="Guest reviews">
+        <figure class="rv-slide active"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Our driver knew exactly when to stop for the view and when to push on before the light went. It felt arranged by someone who actually knows the road.</blockquote><figcaption>A Kayal guest · Alleppey route</figcaption></figure>
+        <figure class="rv-slide"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Landed late at night and the driver was already waiting with a name board. Smooth, quiet ride to Fort Kochi — exactly what we needed.</blockquote><figcaption>A Kayal guest · Airport transfer</figcaption></figure>
+        <figure class="rv-slide"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Three generations in one Innova and nobody was rushed. The Munnar ghat roads felt easy and the tea-estate stops were perfect.</blockquote><figcaption>A Kayal guest · Munnar Hills</figcaption></figure>
+        <figure class="rv-slide"><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>One fare, agreed before we left, and no surprises on tolls. We combined Kovalam and Poovar in a single trip without any fuss.</blockquote><figcaption>A Kayal guest · Kovalam Coast</figcaption></figure>
+        <div class="rv-ctrl">
+          <button type="button" class="rv-btn" id="rv-prev" aria-label="Previous review">‹</button>
+          <div class="rv-dots" id="rv-dots"></div>
+          <button type="button" class="rv-btn" id="rv-next" aria-label="Next review">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap faq-grid">
+      <div class="head">
+        <p class="kicker">Good to know</p>
+        <h2>Questions, <em>answered</em>.</h2>
+        <p>Still unsure? Message us on WhatsApp and we’ll help plan it.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item"><summary>What does the fare include?</summary><p>Car, driver, fuel and tolls, both ways. One fare is agreed before you leave, so there are no surprises on the road.</p></details>
+        <details class="faq-item"><summary>How do I book?</summary><p>Choose a transfer or package above and tap the button. Your request opens in WhatsApp — just hit send and we’ll confirm the fare and your driver.</p></details>
+        <details class="faq-item"><summary>Can I combine several plans in one trip?</summary><p>Yes. Add as many plans as you like from the package cards and we’ll string them together in the order you choose.</p></details>
+        <details class="faq-item"><summary>What if my flight is delayed?</summary><p>Our airport desk runs 24/7. Share your flight number when you book and tell us about any delay — we’ll adjust your pickup.</p></details>
+        <details class="faq-item"><summary>Can I change or cancel a booking?</summary><p>Message us on WhatsApp as early as you can and we’ll rebook or adjust your plan. Our cancellation terms are shared along with your fare confirmation.</p></details>
+      </div>
     </div>
   </section>
 
@@ -252,13 +343,13 @@
 <footer id="contact">
   <div class="wrap foot-grid">
     <div>
-      <a class="brand" href="#top"><svg viewBox="0 0 44 44" width="26" height="26"><path d="M6 27c5-3 9-3 13 0s9 3 13 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M22 8v15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Urban Cabs</span></a>
+      <a class="brand" href="#top"><svg viewBox="0 0 44 44" width="26" height="26"><path d="M6 27c5-3 9-3 13 0s9 3 13 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M22 8v15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Kayal</span></a>
       <p class="foot-tag">Chauffeured cars for Kerala's cities, coasts and hill roads.</p>
     </div>
     <div>
       <h5>Get in touch</h5>
       <a href="tel:+914841234567">+91 484 123 4567</a>
-      <a href="mailto:book@Urban Cabs.travel">book@Urban Cabs.travel</a>
+      <a href="mailto:book@kayal.travel">book@kayal.travel</a>
       <a href="#">Fort Kochi, Kerala</a>
     </div>
     <div>
@@ -268,8 +359,87 @@
       <a href="#book">Reserve a car</a>
     </div>
   </div>
-  <div class="wrap foot-bottom">© 2026 Urban Cabs Travels · Fares shown are indicative and confirmed at booking.</div>
+  <div class="wrap foot-bottom">© 2026 Kayal Travels · Fares shown are indicative and confirmed at booking.</div>
 </footer>
+
+<!-- SAMPLE OFFERS: edit the wording, percentages and terms to match your real offers -->
+<div class="offers" id="offers" role="dialog" aria-modal="true" aria-labelledby="offer-heading" hidden>
+  <h2 id="offer-heading" class="sr-only">Kayal offers</h2>
+  <div class="offer-book" id="offer-book">
+    <article class="offer-page" data-offer="Early-bird Munnar">
+      <button class="offer-x" type="button" aria-label="Dismiss this offer">×</button>
+      <div class="offer-top"><svg class="offer-wave" viewBox="0 0 220 60" aria-hidden="true"><path d="M0 40c25-14 45-14 70 0s45 14 70 0 45-14 80 0" /><path d="M0 52c25-12 45-12 70 0s45 12 70 0 45-12 80 0" /></svg><span class="offer-count"></span><strong class="offer-badge">10% off</strong></div>
+      <div class="offer-body">
+        <p class="offer-kicker">Hills &amp; tea gardens</p>
+        <h3>Early-bird Munnar</h3>
+        <p>Book Munnar Hills 14 or more days ahead and lock in 10% off the package fare — ideal for the Christmas and New Year rush.</p>
+        <p class="offer-terms">Valid on Munnar Hills 2N/3D. Travel dates and availability apply.</p>
+        <div class="offer-actions">
+          <button class="btn btn-gold" type="button" data-action="claim">Claim on WhatsApp</button>
+          <button class="offer-next" type="button">Next offer →</button>
+        </div>
+      </div>
+    </article>
+    <article class="offer-page" data-offer="Airport welcome">
+      <button class="offer-x" type="button" aria-label="Dismiss this offer">×</button>
+      <div class="offer-top"><svg class="offer-wave" viewBox="0 0 220 60" aria-hidden="true"><path d="M0 40c25-14 45-14 70 0s45 14 70 0 45-14 80 0" /><path d="M0 52c25-12 45-12 70 0s45 12 70 0 45-12 80 0" /></svg><span class="offer-count"></span><strong class="offer-badge">Free wait</strong></div>
+      <div class="offer-body">
+        <p class="offer-kicker">Cochin International Airport</p>
+        <h3>Airport welcome</h3>
+        <p>Every airport pickup includes free waiting time, so a late flight or slow baggage belt never costs you extra.</p>
+        <p class="offer-terms">Share your flight number when you book. Waiting limit confirmed with your fare.</p>
+        <div class="offer-actions">
+          <button class="btn btn-gold" type="button" data-action="claim">Claim on WhatsApp</button>
+          <button class="offer-next" type="button">Next offer →</button>
+        </div>
+      </div>
+    </article>
+    <article class="offer-page" data-offer="Two plans, one trip">
+      <button class="offer-x" type="button" aria-label="Dismiss this offer">×</button>
+      <div class="offer-top"><svg class="offer-wave" viewBox="0 0 220 60" aria-hidden="true"><path d="M0 40c25-14 45-14 70 0s45 14 70 0 45-14 80 0" /><path d="M0 52c25-12 45-12 70 0s45 12 70 0 45-12 80 0" /></svg><span class="offer-count"></span><strong class="offer-badge">Save 5%</strong></div>
+      <div class="offer-body">
+        <p class="offer-kicker">Combine &amp; save</p>
+        <h3>Two plans, one trip</h3>
+        <p>Add two or more plans — say Alleppey Backwaters with Kochi Heritage — and take 5% off the combined fare.</p>
+        <p class="offer-terms">Build your trip with “Add to plan”. Discount confirmed on WhatsApp.</p>
+        <div class="offer-actions">
+          <button class="btn btn-gold" type="button" data-action="packages">Build my trip</button>
+          <button class="offer-next" type="button">Next offer →</button>
+        </div>
+      </div>
+    </article>
+    <article class="offer-page" data-offer="Midweek escape">
+      <button class="offer-x" type="button" aria-label="Dismiss this offer">×</button>
+      <div class="offer-top"><svg class="offer-wave" viewBox="0 0 220 60" aria-hidden="true"><path d="M0 40c25-14 45-14 70 0s45 14 70 0 45-14 80 0" /><path d="M0 52c25-12 45-12 70 0s45 12 70 0 45-12 80 0" /></svg><span class="offer-count"></span><strong class="offer-badge">8% off</strong></div>
+      <div class="offer-body">
+        <p class="offer-kicker">Monday to Thursday</p>
+        <h3>Midweek escape</h3>
+        <p>Start any package between Monday and Thursday and enjoy 8% off, with quieter roads and easier hotel check-ins.</p>
+        <p class="offer-terms">Excludes festival dates. Availability applies.</p>
+        <div class="offer-actions">
+          <button class="btn btn-gold" type="button" data-action="claim">Claim on WhatsApp</button>
+          <button class="offer-next" type="button">Next offer →</button>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="offer-foot"><div class="offer-dots" id="offer-dots"></div><button type="button" class="offer-skip" id="offer-skip">Skip all offers</button></div>
+</div>
+
+<div class="fab" id="fab">
+  <a class="fab-call" href="tel:+918129763926" aria-label="Call Kayal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Call us</span></a>
+  <a class="fab-wa" id="fab-wa" href="#" target="_blank" rel="noopener" aria-label="Chat with Kayal on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>Chat with us</span></a>
+</div>
+
+<div class="dest-modal" id="dest-modal" role="dialog" aria-modal="true" aria-labelledby="dm-title" hidden>
+  <div class="dm-panel"></div>
+</div>
+
+<aside class="plan-tray" id="plan-tray" aria-live="polite">
+  <div class="tray-info"><strong id="tray-count">0 plans selected</strong><span id="tray-names"></span></div>
+  <button type="button" class="tray-clear" id="tray-clear">Clear</button>
+  <button type="button" class="btn btn-gold" id="tray-go">Continue to booking</button>
+</aside>
 
 <script src="script.js"></script>
 </body>
