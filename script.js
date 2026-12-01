@@ -331,299 +331,150 @@ if (supportsHover && !prefersReducedMotion) {
 // ============================================================
 var DEST = {
   munnar: {
-    name: "Munnar Hills",
-    label: "Munnar Hills — 2N/3D",
-    tag: "2 nights · 3 days",
-    price: "₹14,500",
+    name: "Munnar Hills", label: "Munnar Hills — 2N/3D", tag: "2 nights · 3 days", price: "₹14,500",
     tagline: "Mist, tea terraces and ghat roads at their quietest hour.",
-    facts: [
-      ["From Kochi", "≈130 km · 4 hrs"],
-      ["Elevation", "≈1,500 m"],
-      ["Best time", "Sep – Mar"],
-      ["Pace", "Easy, scenic"],
-    ],
-    highlights: [
-      "Hairpin ghat roads with a driver who knows every viewpoint pull-off",
-      "Rolling tea estates you can walk into for photographs",
-      "Cool, clear mornings above the cloud line at Top Station",
-      "A working spice estate stop on the way up",
-    ],
+    facts: [["From Kochi", "≈130 km · 4 hrs"], ["Elevation", "≈1,500 m"], ["Best time", "Sep – Mar"], ["Pace", "Easy, scenic"]],
+    highlights: ["Hairpin ghat roads with a driver who knows every viewpoint pull-off", "Rolling tea estates you can walk into for photographs", "Cool, clear mornings above the cloud line at Top Station", "A working spice estate stop on the way up"],
     places: [
-      [
-        "Top Station",
-        "Viewpoint",
-        "Munnar’s highest road-accessible point, with sunrise views over the Tamil Nadu plains.",
-      ],
-      [
-        "Eravikulam National Park",
-        "Wildlife",
-        "Grasslands that are home to the endangered Nilgiri tahr.",
-      ],
-      [
-        "Mattupetty Dam",
-        "Lake",
-        "A calm reservoir ringed by shola forest and grazing land.",
-      ],
-      [
-        "Echo Point",
-        "Scenery",
-        "A hillside lake viewpoint where shouts bounce back off the valley.",
-      ],
-      [
-        "Tea Museum",
-        "Heritage",
-        "The story of Munnar’s tea estates, from plantation to the cup.",
-      ],
-      [
-        "Attukal & Lakkam Falls",
-        "Waterfalls",
-        "Cascades along the road that are fullest after the monsoon.",
-      ],
+      ["Top Station", "Viewpoint", "Munnar’s highest road-accessible point, with sunrise views over the Tamil Nadu plains."],
+      ["Eravikulam National Park", "Wildlife", "Grasslands that are home to the endangered Nilgiri tahr."],
+      ["Mattupetty Dam", "Lake", "A calm reservoir ringed by shola forest and grazing land."],
+      ["Echo Point", "Scenery", "A hillside lake viewpoint where shouts bounce back off the valley."],
+      ["Tea Museum", "Heritage", "The story of Munnar’s tea estates, from plantation to the cup."],
+      ["Attukal & Lakkam Falls", "Waterfalls", "Cascades along the road that are fullest after the monsoon."]
     ],
-    days: [
-      "Kochi pickup, Cheeyappara and Valara waterfalls, spice-estate stop, check in at Munnar.",
-      "Sunrise at Top Station, Eravikulam, Mattupetty Dam, Echo Point and tea gardens.",
-      "Tea Museum, Attukal Falls, relaxed drive back to Kochi or the airport.",
-    ],
+    days: ["Kochi pickup, Cheeyappara and Valara waterfalls, spice-estate stop, check in at Munnar.", "Sunrise at Top Station, Eravikulam, Mattupetty Dam, Echo Point and tea gardens.", "Tea Museum, Attukal Falls, relaxed drive back to Kochi or the airport."]
   },
   alleppey: {
-    name: "Alleppey Backwaters",
-    label: "Alleppey Backwaters — 1N/2D",
-    tag: "1 night · 2 days",
-    price: "₹6,800",
+    name: "Alleppey Backwaters", label: "Alleppey Backwaters — 1N/2D", tag: "1 night · 2 days", price: "₹6,800",
     tagline: "Palm-fringed canals, slow water and a houseboat waiting on time.",
-    facts: [
-      ["From Kochi", "≈55 km · 1.5 hrs"],
-      ["Water", "Vembanad Lake"],
-      ["Best time", "Nov – Feb"],
-      ["Pace", "Slow, relaxed"],
-    ],
-    highlights: [
-      "Timed transfers matched to your houseboat check-in and check-out",
-      "Canal-side villages where paddy fields lie below sea level",
-      "Fresh karimeen and toddy-shop-style Kerala lunches",
-      "Time to add a beach or bird sanctuary stop if you like",
-    ],
+    facts: [["From Kochi", "≈55 km · 1.5 hrs"], ["Water", "Vembanad Lake"], ["Best time", "Nov – Feb"], ["Pace", "Slow, relaxed"]],
+    highlights: ["Timed transfers matched to your houseboat check-in and check-out", "Canal-side villages where paddy fields lie below sea level", "Fresh karimeen and toddy-shop-style Kerala lunches", "Time to add a beach or bird sanctuary stop if you like"],
     places: [
-      [
-        "Vembanad Lake",
-        "Backwaters",
-        "Kerala’s longest lake and the main stage for houseboat cruising.",
-      ],
-      [
-        "Kumarakom Bird Sanctuary",
-        "Wildlife",
-        "Mangrove and wetland birdlife, best in the early morning.",
-      ],
-      [
-        "Alappuzha Beach",
-        "Beach",
-        "A broad sandy beach with an old pier, lovely at sunset.",
-      ],
-      [
-        "Marari Beach",
-        "Beach",
-        "A quiet fishing-village beach north of the town.",
-      ],
-      [
-        "Pathiramanal Island",
-        "Island",
-        "A small forested island on Vembanad, reached by boat.",
-      ],
-      [
-        "Kuttanad",
-        "Paddy country",
-        "Farmland cultivated below sea level, unique to this region.",
-      ],
+      ["Vembanad Lake", "Backwaters", "Kerala’s longest lake and the main stage for houseboat cruising."],
+      ["Kumarakom Bird Sanctuary", "Wildlife", "Mangrove and wetland birdlife, best in the early morning."],
+      ["Alappuzha Beach", "Beach", "A broad sandy beach with an old pier, lovely at sunset."],
+      ["Marari Beach", "Beach", "A quiet fishing-village beach north of the town."],
+      ["Pathiramanal Island", "Island", "A small forested island on Vembanad, reached by boat."],
+      ["Kuttanad", "Paddy country", "Farmland cultivated below sea level, unique to this region."]
     ],
-    days: [
-      "Pickup from Kochi or the airport, drive to Alleppey, houseboat check-in and a lakeside afternoon.",
-      "Morning on the water, check-out, optional Alappuzha Beach stop, drop-off in Kochi.",
-    ],
+    days: ["Pickup from Kochi or the airport, drive to Alleppey, houseboat check-in and a lakeside afternoon.", "Morning on the water, check-out, optional Alappuzha Beach stop, drop-off in Kochi."]
   },
   kovalam: {
-    name: "Kovalam Coast",
-    label: "Kovalam Coast — 3N/4D",
-    tag: "3 nights · 4 days",
-    price: "₹21,200",
-    tagline:
-      "Lighthouse views, quiet estuaries and a coast road made for unhurried driving.",
-    facts: [
-      ["From Trivandrum airport", "≈15 km"],
-      ["Coastline", "Arabian Sea"],
-      ["Best time", "Oct – Mar"],
-      ["Pace", "Beachside, easy"],
-    ],
-    highlights: [
-      "Crescent beaches with calm swimming zones and lifeguards",
-      "Poovar’s estuary where river, sea and backwater meet",
-      "An Ayurveda stop on the coast road for a massage or consultation",
-      "Day trips to Trivandrum’s temples and museums",
-    ],
+    name: "Kovalam Coast", label: "Kovalam Coast — 3N/4D", tag: "3 nights · 4 days", price: "₹21,200",
+    tagline: "Lighthouse views, quiet estuaries and a coast road made for unhurried driving.",
+    facts: [["From Trivandrum airport", "≈15 km"], ["Coastline", "Arabian Sea"], ["Best time", "Oct – Mar"], ["Pace", "Beachside, easy"]],
+    highlights: ["Crescent beaches with calm swimming zones and lifeguards", "Poovar’s estuary where river, sea and backwater meet", "An Ayurveda stop on the coast road for a massage or consultation", "Day trips to Trivandrum’s temples and museums"],
     places: [
-      [
-        "Lighthouse Beach",
-        "Beach",
-        "Kovalam’s signature beach, with a red-and-white lighthouse above it.",
-      ],
-      [
-        "Hawa Beach",
-        "Beach",
-        "A wide, lively stretch with cafés and an evening crowd.",
-      ],
-      [
-        "Poovar Island",
-        "Backwaters",
-        "A tranquil estuary with a golden-sand beach and boat rides.",
-      ],
-      [
-        "Padmanabhaswamy Temple",
-        "Heritage",
-        "Trivandrum’s famous temple; dress code applies for entry.",
-      ],
-      [
-        "Napier Museum",
-        "Museum",
-        "Indo-Saracenic architecture and art collections in the city.",
-      ],
-      [
-        "Varkala Cliff",
-        "Scenery",
-        "Dramatic laterite cliffs above the sea, an optional day trip.",
-      ],
+      ["Lighthouse Beach", "Beach", "Kovalam’s signature beach, with a red-and-white lighthouse above it."],
+      ["Hawa Beach", "Beach", "A wide, lively stretch with cafés and an evening crowd."],
+      ["Poovar Island", "Backwaters", "A tranquil estuary with a golden-sand beach and boat rides."],
+      ["Padmanabhaswamy Temple", "Heritage", "Trivandrum’s famous temple; dress code applies for entry."],
+      ["Napier Museum", "Museum", "Indo-Saracenic architecture and art collections in the city."],
+      ["Varkala Cliff", "Scenery", "Dramatic laterite cliffs above the sea, an optional day trip."]
     ],
-    days: [
-      "Airport pickup, check in at Kovalam, evening at Lighthouse Beach.",
-      "Poovar estuary boat ride and a quiet beach afternoon.",
-      "Trivandrum city: temple, Napier Museum and shopping.",
-      "Ayurveda stop on the coast road, then airport or onward drop.",
-    ],
+    days: ["Airport pickup, check in at Kovalam, evening at Lighthouse Beach.", "Poovar estuary boat ride and a quiet beach afternoon.", "Trivandrum city: temple, Napier Museum and shopping.", "Ayurveda stop on the coast road, then airport or onward drop."]
   },
   thekkady: {
-    name: "Thekkady Wildlife",
-    label: "Thekkady Wildlife — 2N/3D",
-    tag: "2 nights · 3 days",
-    price: "₹16,000",
-    tagline:
-      "Spice-scented roads and a lake where elephants come down to drink.",
-    facts: [
-      ["From Kochi", "≈165 km · 4.5 hrs"],
-      ["Reserve", "Periyar Tiger Reserve"],
-      ["Best time", "Oct – Mar"],
-      ["Pace", "Active, outdoors"],
-    ],
-    highlights: [
-      "Boat safari on Periyar Lake, with elephants and birds along the shore",
-      "Spice-garden walks where you see pepper, cardamom and clove growing",
-      "Cardamom-hill viewpoints on the drive in",
-      "Evening cultural shows in Kumily town",
-    ],
+    name: "Thekkady Wildlife", label: "Thekkady Wildlife — 2N/3D", tag: "2 nights · 3 days", price: "₹16,000",
+    tagline: "Spice-scented roads and a lake where elephants come down to drink.",
+    facts: [["From Kochi", "≈165 km · 4.5 hrs"], ["Reserve", "Periyar Tiger Reserve"], ["Best time", "Oct – Mar"], ["Pace", "Active, outdoors"]],
+    highlights: ["Boat safari on Periyar Lake, with elephants and birds along the shore", "Spice-garden walks where you see pepper, cardamom and clove growing", "Cardamom-hill viewpoints on the drive in", "Evening cultural shows in Kumily town"],
     places: [
-      [
-        "Periyar Lake Boat Safari",
-        "Wildlife",
-        "Cruise the reservoir for elephants, deer, wild boar and birds.",
-      ],
-      [
-        "Spice Plantations",
-        "Plantation",
-        "Guided walks through pepper, cardamom, vanilla and coffee.",
-      ],
-      [
-        "Kumily Spice Market",
-        "Market",
-        "Fresh-ground spices, tea and Ayurveda oils to take home.",
-      ],
-      [
-        "Ramakkalmedu",
-        "Viewpoint",
-        "A windswept hilltop with views across to Tamil Nadu.",
-      ],
-      [
-        "Vandanmedu",
-        "Cardamom hills",
-        "Rolling cardamom and tea country, quiet and green.",
-      ],
-      [
-        "Kalaripayattu & Kathakali",
-        "Culture",
-        "Evening performances of Kerala’s martial art and classical dance.",
-      ],
+      ["Periyar Lake Boat Safari", "Wildlife", "Cruise the reservoir for elephants, deer, wild boar and birds."],
+      ["Spice Plantations", "Plantation", "Guided walks through pepper, cardamom, vanilla and coffee."],
+      ["Kumily Spice Market", "Market", "Fresh-ground spices, tea and Ayurveda oils to take home."],
+      ["Ramakkalmedu", "Viewpoint", "A windswept hilltop with views across to Tamil Nadu."],
+      ["Vandanmedu", "Cardamom hills", "Rolling cardamom and tea country, quiet and green."],
+      ["Kalaripayattu & Kathakali", "Culture", "Evening performances of Kerala’s martial art and classical dance."]
     ],
-    days: [
-      "Drive from Kochi through spice country, check in at Thekkady.",
-      "Early boat safari on Periyar Lake, spice plantation walk, Kumily market, evening show.",
-      "Ramakkalmedu or Vandanmedu viewpoint, return drive.",
-    ],
+    days: ["Drive from Kochi through spice country, check in at Thekkady.", "Early boat safari on Periyar Lake, spice plantation walk, Kumily market, evening show.", "Ramakkalmedu or Vandanmedu viewpoint, return drive."]
   },
   kochi: {
-    name: "Kochi Heritage",
-    label: "Kochi Heritage — Full day",
-    tag: "Full day",
-    price: "₹4,200",
+    name: "Kochi Heritage", label: "Kochi Heritage — Full day", tag: "Full day", price: "₹4,200",
     tagline: "Portuguese, Dutch, Jewish and Chinese layers on one waterfront.",
-    facts: [
-      ["Starting point", "Anywhere in Kochi"],
-      ["Duration", "8 – 9 hrs"],
-      ["Best time", "Oct – Mar"],
-      ["Pace", "Walking + driving"],
-    ],
-    highlights: [
-      "Door-to-door pickup, with the car waiting at each stop",
-      "Old-town streets that are best explored on foot",
-      "Antique shops and spice warehouses in Jew Town",
-      "Sunset at the harbour, with seafood nearby",
-    ],
+    facts: [["Starting point", "Anywhere in Kochi"], ["Duration", "8 – 9 hrs"], ["Best time", "Oct – Mar"], ["Pace", "Walking + driving"]],
+    highlights: ["Door-to-door pickup, with the car waiting at each stop", "Old-town streets that are best explored on foot", "Antique shops and spice warehouses in Jew Town", "Sunset at the harbour, with seafood nearby"],
     places: [
-      [
-        "Chinese Fishing Nets",
-        "Landmark",
-        "Cantilevered nets on the Fort Kochi shoreline, a symbol of the city.",
-      ],
-      [
-        "Mattancherry Palace",
-        "Heritage",
-        "The “Dutch Palace” with Kerala murals depicting the Ramayana.",
-      ],
-      [
-        "Jew Town & Paradesi Synagogue",
-        "Heritage",
-        "Antique lanes and one of the oldest synagogues in the Commonwealth.",
-      ],
-      [
-        "St. Francis Church",
-        "Heritage",
-        "One of the oldest European-built churches in India.",
-      ],
-      [
-        "Santa Cruz Basilica",
-        "Heritage",
-        "A Gothic-style basilica with a richly painted interior.",
-      ],
-      [
-        "Kathakali Performance",
-        "Culture",
-        "A make-up demonstration and live dance-drama in the evening.",
-      ],
+      ["Chinese Fishing Nets", "Landmark", "Cantilevered nets on the Fort Kochi shoreline, a symbol of the city."],
+      ["Mattancherry Palace", "Heritage", "The “Dutch Palace” with Kerala murals depicting the Ramayana."],
+      ["Jew Town & Paradesi Synagogue", "Heritage", "Antique lanes and one of the oldest synagogues in the Commonwealth."],
+      ["St. Francis Church", "Heritage", "One of the oldest European-built churches in India."],
+      ["Santa Cruz Basilica", "Heritage", "A Gothic-style basilica with a richly painted interior."],
+      ["Kathakali Performance", "Culture", "A make-up demonstration and live dance-drama in the evening."]
     ],
-    days: [
-      "Morning: Mattancherry Palace, Jew Town and synagogue.",
-      "Afternoon: St. Francis Church, Santa Cruz Basilica, Fort Kochi lanes.",
-      "Evening: Chinese fishing nets at sunset and harbour promenade.",
-    ],
-  },
+    days: ["Morning: Mattancherry Palace, Jew Town and synagogue.", "Afternoon: St. Francis Church, Santa Cruz Basilica, Fort Kochi lanes.", "Evening: Chinese fishing nets at sunset and harbour promenade."]
+  }
 };
-var PLAN_ORDER = ["munnar", "alleppey", "kovalam", "thekkady", "kochi"];
+
+DEST.ooty = {
+  name: "Ooty & Coonoor", label: "Ooty & Coonoor — 2N/3D", tag: "2 nights · 3 days", price: "₹19,500",
+  tagline: "The Queen of Hill Stations, with tea slopes and a toy train.",
+  facts: [["From Kochi", "≈290 km · 7 hrs"], ["Elevation", "≈2,200 m"], ["Best time", "Oct – Jun"], ["State", "Tamil Nadu"]],
+  highlights: ["Cool, misty air even in the Kerala summer", "A ride on the Nilgiri Mountain Railway, a UNESCO World Heritage line", "Tea estates and factory visits on the way", "Gardens, lakes and viewpoints, all close together"],
+  places: [
+    ["Government Botanical Garden", "Gardens", "Terraced lawns and rare trees laid out in the 1840s."],
+    ["Doddabetta Peak", "Viewpoint", "The highest point in the Nilgiris, with views over the hills."],
+    ["Ooty Lake", "Lake", "A boating lake ringed by eucalyptus trees."],
+    ["Nilgiri Mountain Railway", "Heritage", "A slow steam-era toy train through tunnels and tea country."],
+    ["Coonoor — Sim’s Park & Dolphin’s Nose", "Scenery", "A quieter hill town with a woodland park and a dramatic rock viewpoint."],
+    ["Pykara Lake & Falls", "Waterfall", "A calm reservoir and cascades on the Pykara river."]
+  ],
+  days: ["Drive from Kerala to Ooty, with tea-estate and viewpoint stops on the way up.", "Botanical Garden, Ooty Lake, Doddabetta Peak and the toy train to Coonoor.", "Sim’s Park and Dolphin’s Nose in Coonoor, then the return drive."]
+};
+DEST.kodaikanal = {
+  name: "Kodaikanal", label: "Kodaikanal — 2N/3D", tag: "2 nights · 3 days", price: "₹17,500",
+  tagline: "Pine forests, cliff walks and a lake shaped like a star.",
+  facts: [["From Madurai", "≈120 km · 3 hrs"], ["Elevation", "≈2,100 m"], ["Best time", "Sep – Jun"], ["State", "Tamil Nadu"]],
+  highlights: ["Cool, clean air and easy walking trails", "Cliff-edge viewpoints above the clouds", "Quiet pine and eucalyptus forests", "A good pairing with Munnar or Thekkady"],
+  places: [
+    ["Kodaikanal Lake", "Lake", "A star-shaped lake with a walking path and boat rides."],
+    ["Coaker’s Walk", "Viewpoint", "A cliffside path looking down over the plains."],
+    ["Pillar Rocks", "Scenery", "Three towering granite rocks rising from the valley."],
+    ["Guna Caves", "Landmark", "Deep crevices between rock pillars, set in a pine forest."],
+    ["Bryant Park", "Gardens", "A botanical garden beside the lake, famous for flower shows."],
+    ["Pine Forest", "Nature", "Tall, tidy rows of pines, popular for photographs and quiet walks."]
+  ],
+  days: ["Drive up from Kerala or Madurai and check in, with an evening walk around the lake.", "Coaker’s Walk, Pillar Rocks, Guna Caves and the pine forest.", "Bryant Park and a relaxed morning before the drive back."]
+};
+DEST.kanyakumari = {
+  name: "Kanyakumari", label: "Kanyakumari — 2N/3D", tag: "2 nights · 3 days", price: "₹15,000",
+  tagline: "India’s southern tip, where three seas meet at sunrise.",
+  facts: [["From Trivandrum", "≈90 km · 2.5 hrs"], ["Coastline", "Three seas meet"], ["Best time", "Oct – Mar"], ["State", "Tamil Nadu"]],
+  highlights: ["Sunrise and sunset from the same shoreline", "A short ferry to the island memorials", "Easy drive from Kovalam or Trivandrum", "Temples and a Kerala-style palace on the way"],
+  places: [
+    ["Vivekananda Rock Memorial", "Landmark", "A memorial on a rock island, reached by a short ferry."],
+    ["Thiruvalluvar Statue", "Landmark", "A tall stone statue of the Tamil poet on the neighbouring islet."],
+    ["Sunrise & Sunset Points", "Scenery", "The shoreline where the sun rises and sets over the sea."],
+    ["Kumari Amman Temple", "Temple", "A seaside temple dedicated to the goddess Kanyakumari."],
+    ["Padmanabhapuram Palace", "Heritage", "A carved-teak palace in the Kerala style, once a royal seat."],
+    ["Suchindram Temple", "Temple", "A temple known for its tall gopuram and carved pillars."]
+  ],
+  days: ["Pickup from Trivandrum or Kovalam, stop at Padmanabhapuram Palace, reach Kanyakumari for sunset.", "Sunrise, ferry to the Rock Memorial and Thiruvalluvar Statue, Kumari Amman Temple.", "Suchindram Temple, then the return drive."]
+};
+DEST.coorg = {
+  name: "Coorg", label: "Coorg — 3N/4D", tag: "3 nights · 4 days", price: "₹24,500",
+  tagline: "Coffee estates, waterfalls and misty hills in Karnataka.",
+  facts: [["From Mysuru", "≈120 km · 3 hrs"], ["Elevation", "≈1,100 m"], ["Best time", "Oct – Mar"], ["State", "Karnataka"]],
+  highlights: ["Walks through coffee and pepper estates", "Waterfalls at their fullest after the monsoon", "Time with elephants at a riverside camp", "A colourful Tibetan monastery on the way"],
+  places: [
+    ["Abbey Falls", "Waterfall", "A waterfall tucked into a coffee and spice plantation."],
+    ["Raja’s Seat", "Viewpoint", "A garden viewpoint over the hills, popular at sunset."],
+    ["Dubare Elephant Camp", "Wildlife", "A riverside camp where visitors can watch and help bathe elephants."],
+    ["Namdroling Monastery", "Heritage", "A large Tibetan monastery with golden statues at Bylakuppe."],
+    ["Talakaveri", "Pilgrimage", "The source of the river Kaveri, on a hilltop."],
+    ["Coffee Estate Walk", "Plantation", "A guided walk through coffee, pepper and cardamom."]
+  ],
+  days: ["Drive from Kerala or Mysuru to Coorg, with a stop at Namdroling Monastery.", "Abbey Falls, Raja’s Seat and an estate walk.", "Dubare Elephant Camp and the Cauvery riverside.", "Talakaveri and the return drive."]
+};
+var PLAN_ORDER = ["munnar", "alleppey", "kovalam", "thekkady", "kochi", "ooty", "kodaikanal", "kanyakumari", "coorg"];
 var selectedPlans = [];
 
-function planLabel(id) {
-  return DEST[id].label;
-}
+function planLabel(id) { return DEST[id].label; }
 
 function togglePlan(id) {
   var i = selectedPlans.indexOf(id);
-  if (i > -1) selectedPlans.splice(i, 1);
-  else selectedPlans.push(id);
+  if (i > -1) selectedPlans.splice(i, 1); else selectedPlans.push(id);
   syncPlans();
 }
 
@@ -650,13 +501,9 @@ function syncPlans() {
   if (tray) {
     tray.classList.toggle("show", selectedPlans.length > 0);
     document.getElementById("tray-count").textContent =
-      selectedPlans.length +
-      (selectedPlans.length === 1 ? " plan selected" : " plans selected");
+      selectedPlans.length + (selectedPlans.length === 1 ? " plan selected" : " plans selected");
     document.getElementById("tray-names").textContent = selectedPlans
-      .map(function (id) {
-        return DEST[id].name;
-      })
-      .join(" · ");
+      .map(function (id) { return DEST[id].name; }).join(" · ");
   }
 }
 
@@ -678,9 +525,7 @@ function goToBooking() {
     b.dataset.id = id;
     b.setAttribute("aria-pressed", "false");
     b.textContent = DEST[id].label;
-    b.addEventListener("click", function () {
-      togglePlan(id);
-    });
+    b.addEventListener("click", function () { togglePlan(id); });
     wrap.appendChild(b);
   });
 })();
@@ -690,10 +535,7 @@ document.querySelectorAll(".pkg").forEach(function (card) {
   var id = card.dataset.id;
   card.addEventListener("click", function (e) {
     var add = e.target.closest("[data-add]");
-    if (add) {
-      togglePlan(id);
-      return;
-    }
+    if (add) { togglePlan(id); return; }
     openDest(id, card.querySelector("[data-open]"));
   });
 });
@@ -703,11 +545,7 @@ document.querySelectorAll(".pkg").forEach(function (card) {
   var go = document.getElementById("tray-go");
   var clr = document.getElementById("tray-clear");
   if (go) go.addEventListener("click", goToBooking);
-  if (clr)
-    clr.addEventListener("click", function () {
-      selectedPlans = [];
-      syncPlans();
-    });
+  if (clr) clr.addEventListener("click", function () { selectedPlans = []; syncPlans(); });
 })();
 
 // ---- Modal ----
@@ -720,93 +558,39 @@ function openDest(id, trigger) {
   dmLastFocus = trigger || document.activeElement;
   var card = document.querySelector('.pkg[data-id="' + id + '"]');
   var img = card && card.querySelector(".pkg-art img");
-  var artClass = card
-    ? card.querySelector(".pkg-art").className.replace("pkg-art", "").trim()
-    : "";
+  var artClass = card ? card.querySelector(".pkg-art").className.replace("pkg-art", "").trim() : "";
 
-  var facts = d.facts
-    .map(function (f) {
-      return (
-        "<div><span>" + f[0] + "</span><strong>" + f[1] + "</strong></div>"
-      );
-    })
-    .join("");
-  var highlights = d.highlights
-    .map(function (h) {
-      return "<li>" + h + "</li>";
-    })
-    .join("");
-  var places = d.places
-    .map(function (p, i) {
-      return (
-        '<article class="dm-place"><span class="dm-num">' +
-        (i + 1 < 10 ? "0" : "") +
-        (i + 1) +
-        '</span><span class="dm-type">' +
-        p[1] +
-        "</span><h4>" +
-        p[0] +
-        "</h4><p>" +
-        p[2] +
-        "</p></article>"
-      );
-    })
-    .join("");
-  var days = d.days
-    .map(function (t, i) {
-      return (
-        "<li><b>" +
-        (d.days.length > 1 ? "Day " + (i + 1) : "Itinerary") +
-        "</b><span>" +
-        t +
-        "</span></li>"
-      );
-    })
-    .join("");
+  var facts = d.facts.map(function (f) {
+    return '<div><span>' + f[0] + '</span><strong>' + f[1] + '</strong></div>';
+  }).join("");
+  var highlights = d.highlights.map(function (h) { return "<li>" + h + "</li>"; }).join("");
+  var places = d.places.map(function (p, i) {
+    return '<article class="dm-place"><span class="dm-num">' + (i + 1 < 10 ? "0" : "") + (i + 1) +
+      '</span><span class="dm-type">' + p[1] + "</span><h4>" + p[0] + "</h4><p>" + p[2] + "</p></article>";
+  }).join("");
+  var days = d.days.map(function (t, i) {
+    return "<li><b>" + (d.days.length > 1 ? "Day " + (i + 1) : "Itinerary") + "</b><span>" + t + "</span></li>";
+  }).join("");
 
   dm.querySelector(".dm-panel").innerHTML =
     '<button class="dm-close" type="button" id="dm-close" aria-label="Close">×</button>' +
-    '<div class="dm-hero ' +
-    artClass +
-    '">' +
-    (img
-      ? '<img src="' +
-        img.getAttribute("src") +
-        '" alt="" onerror="this.remove()">'
-      : "") +
-    '<div class="dm-hero-copy"><span class="dm-tag">' +
-    d.tag +
-    '</span><h2 id="dm-title">' +
-    d.name +
-    "</h2><p>" +
-    d.tagline +
-    "</p></div></div>" +
+    '<div class="dm-hero ' + artClass + '">' +
+      (img ? '<img src="' + img.getAttribute("src") + '" alt="" onerror="this.remove()">' : "") +
+      '<div class="dm-hero-copy"><span class="dm-tag">' + d.tag + '</span><h2 id="dm-title">' + d.name +
+      "</h2><p>" + d.tagline + "</p></div></div>" +
     '<div class="dm-body">' +
-    '<div class="dm-facts">' +
-    facts +
+      '<div class="dm-facts">' + facts + "</div>" +
+      '<h3>Why this route</h3><ul class="dm-list">' + highlights + "</ul>" +
+      '<h3>Places you’ll see</h3><div class="dm-places">' + places + "</div>" +
+      '<h3>How the days run</h3><ol class="dm-days">' + days + "</ol>" +
     "</div>" +
-    '<h3>Why this route</h3><ul class="dm-list">' +
-    highlights +
-    "</ul>" +
-    '<h3>Places you’ll see</h3><div class="dm-places">' +
-    places +
-    "</div>" +
-    '<h3>How the days run</h3><ol class="dm-days">' +
-    days +
-    "</ol>" +
-    "</div>" +
-    '<div class="dm-foot"><div class="dm-price"><small>From</small> <strong>' +
-    d.price +
-    "</strong><small> · car, driver, fuel &amp; tolls included</small></div>" +
-    '<div class="dm-actions"><button type="button" class="add-btn" id="dm-add" data-id="' +
-    id +
-    '"></button>' +
-    '<button type="button" class="btn btn-gold" id="dm-book">Reserve this plan</button></div></div>';
+    '<div class="dm-foot"><div class="dm-price"><small>From</small> <strong>' + d.price +
+      '</strong><small> · car, driver, fuel &amp; tolls included</small></div>' +
+      '<div class="dm-actions"><button type="button" class="add-btn" id="dm-add" data-id="' + id + '"></button>' +
+      '<button type="button" class="btn btn-gold" id="dm-book">Reserve this plan</button></div></div>';
 
   document.getElementById("dm-close").addEventListener("click", closeDest);
-  document.getElementById("dm-add").addEventListener("click", function () {
-    togglePlan(id);
-  });
+  document.getElementById("dm-add").addEventListener("click", function () { togglePlan(id); });
   document.getElementById("dm-book").addEventListener("click", function () {
     if (selectedPlans.indexOf(id) === -1) selectedPlans.push(id);
     syncPlans();
@@ -825,28 +609,19 @@ function closeDest(skipFocus) {
   if (!dm || dm.hidden) return;
   dm.hidden = true;
   document.body.classList.remove("modal-open");
-  if (skipFocus !== true && dmLastFocus && dmLastFocus.focus)
-    dmLastFocus.focus();
+  if (skipFocus !== true && dmLastFocus && dmLastFocus.focus) dmLastFocus.focus();
 }
 
 if (dm) {
-  dm.addEventListener("click", function (e) {
-    if (e.target === dm) closeDest();
-  });
+  dm.addEventListener("click", function (e) { if (e.target === dm) closeDest(); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeDest();
     if (e.key === "Tab" && !dm.hidden) {
       var f = dm.querySelectorAll("button");
       if (!f.length) return;
-      var first = f[0],
-        last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
 }
@@ -874,46 +649,19 @@ syncPlans();
   dot.setAttribute("aria-hidden", "true");
   main.appendChild(dot);
 
-  var len = 0,
-    y0 = 0,
-    y1 = 0,
-    ticking = false,
-    timer = null;
+  var len = 0, y0 = 0, y1 = 0, ticking = false, timer = null;
 
   function build() {
-    var W = main.offsetWidth,
-      H = main.offsetHeight;
+    var W = main.offsetWidth, H = main.offsetHeight;
     svg.setAttribute("width", W);
     svg.setAttribute("height", H);
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     // Swings between the page margins, one bend per section
-    var P = [
-      [0.5, 0.1],
-      [0.95, 0.2],
-      [0.05, 0.34],
-      [0.95, 0.48],
-      [0.05, 0.63],
-      [0.95, 0.78],
-      [0.5, 0.93],
-    ];
+    var P = [[.5, .1], [.95, .2], [.05, .34], [.95, .48], [.05, .63], [.95, .78], [.5, .93]];
     var d = "M" + P[0][0] * W + " " + P[0][1] * H;
     for (var i = 1; i < P.length; i++) {
-      var a = P[i - 1],
-        b = P[i],
-        my = ((a[1] + b[1]) / 2) * H;
-      d +=
-        " C" +
-        a[0] * W +
-        " " +
-        my +
-        " " +
-        b[0] * W +
-        " " +
-        my +
-        " " +
-        b[0] * W +
-        " " +
-        b[1] * H;
+      var a = P[i - 1], b = P[i], my = ((a[1] + b[1]) / 2) * H;
+      d += " C" + a[0] * W + " " + my + " " + b[0] * W + " " + my + " " + b[0] * W + " " + b[1] * H;
     }
     base.setAttribute("d", d);
     line.setAttribute("d", d);
@@ -926,12 +674,10 @@ syncPlans();
 
   // Find how far along the path we are for a given page y (the path only moves downward)
   function lengthAtY(target) {
-    var lo = 0,
-      hi = len;
+    var lo = 0, hi = len;
     for (var i = 0; i < 18; i++) {
       var mid = (lo + hi) / 2;
-      if (line.getPointAtLength(mid).y < target) lo = mid;
-      else hi = mid;
+      if (line.getPointAtLength(mid).y < target) lo = mid; else hi = mid;
     }
     return hi;
   }
@@ -953,16 +699,9 @@ syncPlans();
     dot.style.opacity = target <= y0 + 2 || target >= y1 - 2 ? 0 : 1;
   }
 
-  window.addEventListener(
-    "scroll",
-    function () {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    },
-    { passive: true }
-  );
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
   window.addEventListener("resize", function () {
     clearTimeout(timer);
     timer = setTimeout(build, 150);
@@ -972,31 +711,19 @@ syncPlans();
 
   // Hand-drawn squiggle under section headings that draws itself on entry
   document.querySelectorAll(".head h2, .story h2").forEach(function (h) {
-    h.insertAdjacentHTML(
-      "afterend",
-      '<svg class="squiggle" viewBox="0 0 220 14" aria-hidden="true"><path pathLength="1" d="M2 9 C 30 0, 50 14, 80 7 S 140 0, 170 8 S 205 12, 218 5"/></svg>'
-    );
+    h.insertAdjacentHTML("afterend",
+      '<svg class="squiggle" viewBox="0 0 220 14" aria-hidden="true"><path pathLength="1" d="M2 9 C 30 0, 50 14, 80 7 S 140 0, 170 8 S 205 12, 218 5"/></svg>');
   });
   var squiggles = document.querySelectorAll(".squiggle");
   if ("IntersectionObserver" in window && !prefersReducedMotion) {
-    var sio = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) {
-            en.target.classList.add("draw");
-            sio.unobserve(en.target);
-          }
-        });
-      },
-      { threshold: 0.6 }
-    );
-    squiggles.forEach(function (s) {
-      sio.observe(s);
-    });
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("draw"); sio.unobserve(en.target); }
+      });
+    }, { threshold: 0.6 });
+    squiggles.forEach(function (s) { sio.observe(s); });
   } else {
-    squiggles.forEach(function (s) {
-      s.classList.add("draw");
-    });
+    squiggles.forEach(function (s) { s.classList.add("draw"); });
   }
 })();
 
@@ -1008,56 +735,15 @@ syncPlans();
 // ============================================================
 (function () {
   var NS = "http://www.w3.org/2000/svg";
-  var canHover =
-    window.matchMedia && window.matchMedia("(hover: hover)").matches;
+  var canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
 
   function archPath(w, h) {
-    var i = 9,
-      R = (w - 2 * i) / 2,
-      b = h - i;
-    return (
-      "M" +
-      i +
-      " " +
-      (b - 14) +
-      " L" +
-      i +
-      " " +
-      (i + R) +
-      " A" +
-      R +
-      " " +
-      R +
-      " 0 0 1 " +
-      (w - i) +
-      " " +
-      (i + R) +
-      " L" +
-      (w - i) +
-      " " +
-      (b - 14) +
-      " Q" +
-      (w - i) +
-      " " +
-      b +
-      " " +
-      (w - i - 14) +
-      " " +
-      b +
-      " L" +
-      (i + 14) +
-      " " +
-      b +
-      " Q" +
-      i +
-      " " +
-      b +
-      " " +
-      i +
-      " " +
-      (b - 14) +
-      " Z"
-    );
+    var i = 9, R = (w - 2 * i) / 2, b = h - i;
+    return "M" + i + " " + (b - 14) + " L" + i + " " + (i + R) +
+      " A" + R + " " + R + " 0 0 1 " + (w - i) + " " + (i + R) +
+      " L" + (w - i) + " " + (b - 14) +
+      " Q" + (w - i) + " " + b + " " + (w - i - 14) + " " + b +
+      " L" + (i + 14) + " " + b + " Q" + i + " " + b + " " + i + " " + (b - 14) + " Z";
   }
 
   document.querySelectorAll(".pkg").forEach(function (card) {
@@ -1084,8 +770,7 @@ syncPlans();
 
     var size = "";
     function fit() {
-      var w = art.offsetWidth,
-        h = art.offsetHeight;
+      var w = art.offsetWidth, h = art.offsetHeight;
       if (w + "x" + h === size) return;
       size = w + "x" + h;
       svg.setAttribute("viewBox", "0 0 " + w + " " + h);
@@ -1137,9 +822,7 @@ syncPlans();
       var wait = Math.max(0, 900 - (Date.now() - started));
       setTimeout(function () {
         pre.classList.add("done");
-        setTimeout(function () {
-          if (pre.parentNode) pre.parentNode.removeChild(pre);
-        }, 700);
+        setTimeout(function () { if (pre.parentNode) pre.parentNode.removeChild(pre); }, 700);
       }, wait);
     };
     if (document.readyState === "complete") hidePre();
@@ -1150,37 +833,24 @@ syncPlans();
   // ---- Offer ribbon ----
   var ribbon = document.getElementById("ribbon");
   var ribbonX = document.getElementById("ribbon-x");
-  try {
-    if (sessionStorage.getItem("kayal-ribbon") === "off" && ribbon)
-      ribbon.remove();
-  } catch (e) {}
+  try { if (sessionStorage.getItem("kayal-ribbon") === "off" && ribbon) ribbon.remove(); } catch (e) {}
   if (ribbon && ribbonX) {
     ribbonX.addEventListener("click", function () {
       ribbon.classList.add("gone");
-      setTimeout(function () {
-        ribbon.remove();
-        window.dispatchEvent(new Event("resize"));
-      }, 400);
-      try {
-        sessionStorage.setItem("kayal-ribbon", "off");
-      } catch (e) {}
+      setTimeout(function () { ribbon.remove(); window.dispatchEvent(new Event("resize")); }, 400);
+      try { sessionStorage.setItem("kayal-ribbon", "off"); } catch (e) {}
     });
   }
 
   // ---- Floating WhatsApp button uses the same business number ----
   var wa = document.getElementById("fab-wa");
   if (wa && typeof WHATSAPP_BUSINESS_NUMBER !== "undefined") {
-    wa.href =
-      "https://wa.me/" +
-      WHATSAPP_BUSINESS_NUMBER +
-      "?text=" +
+    wa.href = "https://wa.me/" + WHATSAPP_BUSINESS_NUMBER + "?text=" +
       encodeURIComponent("Hi Kayal, I’d like to plan a trip in Kerala.");
   }
   var fab = document.getElementById("fab");
   if (fab) {
-    var fabCheck = function () {
-      fab.classList.toggle("show", window.scrollY > 320);
-    };
+    var fabCheck = function () { fab.classList.toggle("show", window.scrollY > 320); };
     window.addEventListener("scroll", fabCheck, { passive: true });
     fabCheck();
   }
@@ -1213,10 +883,7 @@ syncPlans();
     fare = Math.round(fare / 50) * 50;
     var txt = "₹" + fare.toLocaleString("en-IN");
     window.kayalEstimate = "about " + txt + " one way (indicative)";
-    out.innerHTML =
-      "Estimated fare <strong>≈ " +
-      txt +
-      "</strong> one way · fuel &amp; tolls included. Final fare confirmed at booking.";
+    out.innerHTML = "Estimated fare <strong>≈ " + txt + "</strong> one way · fuel &amp; tolls included. Final fare confirmed at booking.";
     out.classList.add("has");
   }
   if (route) {
@@ -1238,25 +905,18 @@ syncPlans();
   if (rv) {
     var slides = rv.querySelectorAll(".rv-slide");
     var dots = document.getElementById("rv-dots");
-    var idx = 0,
-      timer = null,
-      paused = false;
+    var idx = 0, timer = null, paused = false;
     slides.forEach(function (_, i) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "rv-dot";
       b.setAttribute("aria-label", "Show review " + (i + 1));
-      b.addEventListener("click", function () {
-        show(i);
-        restart();
-      });
+      b.addEventListener("click", function () { show(i); restart(); });
       dots.appendChild(b);
     });
     function show(n) {
       idx = (n + slides.length) % slides.length;
-      slides.forEach(function (s, i) {
-        s.classList.toggle("active", i === idx);
-      });
+      slides.forEach(function (s, i) { s.classList.toggle("active", i === idx); });
       dots.querySelectorAll(".rv-dot").forEach(function (d, i) {
         d.classList.toggle("on", i === idx);
         d.setAttribute("aria-current", i === idx ? "true" : "false");
@@ -1264,46 +924,20 @@ syncPlans();
     }
     function restart() {
       clearInterval(timer);
-      if (!prefersReducedMotion)
-        timer = setInterval(function () {
-          if (!paused) show(idx + 1);
-        }, 6500);
+      if (!prefersReducedMotion) timer = setInterval(function () { if (!paused) show(idx + 1); }, 6500);
     }
-    document.getElementById("rv-prev").addEventListener("click", function () {
-      show(idx - 1);
-      restart();
-    });
-    document.getElementById("rv-next").addEventListener("click", function () {
-      show(idx + 1);
-      restart();
-    });
-    rv.addEventListener("mouseenter", function () {
-      paused = true;
-    });
-    rv.addEventListener("mouseleave", function () {
-      paused = false;
-    });
-    rv.addEventListener("focusin", function () {
-      paused = true;
-    });
-    rv.addEventListener("focusout", function () {
-      paused = false;
-    });
+    document.getElementById("rv-prev").addEventListener("click", function () { show(idx - 1); restart(); });
+    document.getElementById("rv-next").addEventListener("click", function () { show(idx + 1); restart(); });
+    rv.addEventListener("mouseenter", function () { paused = true; });
+    rv.addEventListener("mouseleave", function () { paused = false; });
+    rv.addEventListener("focusin", function () { paused = true; });
+    rv.addEventListener("focusout", function () { paused = false; });
     var sx = null;
-    rv.addEventListener(
-      "touchstart",
-      function (e) {
-        sx = e.touches[0].clientX;
-      },
-      { passive: true }
-    );
+    rv.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
     rv.addEventListener("touchend", function (e) {
       if (sx === null) return;
       var dx = e.changedTouches[0].clientX - sx;
-      if (Math.abs(dx) > 40) {
-        show(idx + (dx < 0 ? 1 : -1));
-        restart();
-      }
+      if (Math.abs(dx) > 40) { show(idx + (dx < 0 ? 1 : -1)); restart(); }
       sx = null;
     });
     show(0);
@@ -1316,34 +950,23 @@ syncPlans();
   var targets = Array.prototype.slice.call(rise);
   if (stepsLine) targets.push(stepsLine);
   if ("IntersectionObserver" in window && !prefersReducedMotion) {
-    var rio = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) {
-            en.target.classList.add("in-view");
-            rio.unobserve(en.target);
-          }
-        });
-      },
-      { threshold: 0.25 }
-    );
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in-view"); rio.unobserve(en.target); }
+      });
+    }, { threshold: 0.25 });
     targets.forEach(function (el, i) {
-      if (el.hasAttribute("data-rise"))
-        el.style.transitionDelay = (i % 3) * 110 + "ms";
+      if (el.hasAttribute("data-rise")) el.style.transitionDelay = (i % 3) * 110 + "ms";
       rio.observe(el);
     });
   } else {
-    targets.forEach(function (el) {
-      el.classList.add("in-view");
-    });
+    targets.forEach(function (el) { el.classList.add("in-view"); });
   }
 
   // FAQ open/close changes page height, so let the scroll trail re-measure
   document.querySelectorAll(".faq-item").forEach(function (d) {
     d.addEventListener("toggle", function () {
-      setTimeout(function () {
-        window.dispatchEvent(new Event("resize"));
-      }, 60);
+      setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 60);
     });
   });
 })();
@@ -1356,14 +979,10 @@ syncPlans();
   if (!box) return;
   var pages = Array.prototype.slice.call(box.querySelectorAll(".offer-page"));
   var dots = document.getElementById("offer-dots");
-  var cur = 0,
-    busy = false,
-    lastFocus = null,
-    isOpen = false;
+  var cur = 0, busy = false, lastFocus = null, isOpen = false;
 
   pages.forEach(function (p, i) {
-    p.querySelector(".offer-count").textContent =
-      "Offer " + (i + 1) + " of " + pages.length;
+    p.querySelector(".offer-count").textContent = "Offer " + (i + 1) + " of " + pages.length;
     var d = document.createElement("span");
     d.className = "offer-dot";
     dots.appendChild(d);
@@ -1377,13 +996,9 @@ syncPlans();
       p.setAttribute("aria-hidden", i === cur ? "false" : "true");
       var nx = p.querySelector(".offer-next");
       nx.textContent = i === pages.length - 1 ? "Close" : "Next offer →";
-      p.querySelectorAll("button").forEach(function (b) {
-        b.tabIndex = i === cur ? 0 : -1;
-      });
+      p.querySelectorAll("button").forEach(function (b) { b.tabIndex = i === cur ? 0 : -1; });
     });
-    dotEls.forEach(function (d, i) {
-      d.classList.toggle("on", i === cur);
-    });
+    dotEls.forEach(function (d, i) { d.classList.toggle("on", i === cur); });
   }
 
   function focusTop() {
@@ -1395,9 +1010,7 @@ syncPlans();
     if (isOpen) return;
     isOpen = true;
     lastFocus = trigger || document.activeElement;
-    pages.forEach(function (p) {
-      p.classList.remove("flipped", "gone");
-    });
+    pages.forEach(function (p) { p.classList.remove("flipped", "gone"); });
     cur = 0;
     busy = false;
     box.hidden = false;
@@ -1423,27 +1036,15 @@ syncPlans();
   function flipNext() {
     if (busy || !isOpen) return;
     var page = pages[cur];
-    if (cur === pages.length - 1) {
-      closeAll();
-      return;
-    }
+    if (cur === pages.length - 1) { closeAll(); return; }
     busy = true;
     page.classList.add("flipped");
-    setTimeout(
-      function () {
-        cur += 1;
-        paint();
-      },
-      prefersReducedMotion ? 0 : 320
-    );
-    setTimeout(
-      function () {
-        page.classList.add("gone");
-        busy = false;
-        focusTop();
-      },
-      prefersReducedMotion ? 200 : 950
-    );
+    setTimeout(function () { cur += 1; paint(); }, prefersReducedMotion ? 0 : 320);
+    setTimeout(function () {
+      page.classList.add("gone");
+      busy = false;
+      focusTop();
+    }, prefersReducedMotion ? 200 : 950);
   }
 
   pages.forEach(function (p) {
@@ -1454,76 +1055,54 @@ syncPlans();
       if (go.dataset.action === "packages") {
         closeAll();
         var pk = document.getElementById("packages");
-        if (pk)
-          setTimeout(function () {
-            pk.scrollIntoView({ behavior: "smooth" });
-          }, 480);
+        if (pk) setTimeout(function () { pk.scrollIntoView({ behavior: "smooth" }); }, 480);
       } else {
         var text = "Hi Kayal, I’d like to claim this offer: " + p.dataset.offer;
-        window.open(
-          "https://wa.me/" +
-            WHATSAPP_BUSINESS_NUMBER +
-            "?text=" +
-            encodeURIComponent(text),
-          "_blank"
-        );
+        window.open("https://wa.me/" + WHATSAPP_BUSINESS_NUMBER + "?text=" + encodeURIComponent(text), "_blank");
         closeAll();
       }
     });
   });
   document.getElementById("offer-skip").addEventListener("click", closeAll);
-  box.addEventListener("click", function (e) {
-    if (e.target === box) closeAll();
-  });
+  box.addEventListener("click", function (e) { if (e.target === box) closeAll(); });
 
   document.addEventListener("keydown", function (e) {
     if (!isOpen) return;
-    if (e.key === "Escape") {
-      closeAll();
-      return;
-    }
+    if (e.key === "Escape") { closeAll(); return; }
     if (e.key === "Tab") {
-      var f = Array.prototype.slice
-        .call(pages[cur].querySelectorAll("button"))
+      var f = Array.prototype.slice.call(pages[cur].querySelectorAll("button"))
         .concat(document.getElementById("offer-skip"));
-      var first = f[0],
-        last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
 
   document.querySelectorAll("[data-open-offers]").forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      e.preventDefault();
-      openOffers(a);
-    });
+    a.addEventListener("click", function (e) { e.preventDefault(); openOffers(a); });
   });
 
   // Show once, on the visitor's first visit. Add ?offers to the address to force it (handy for testing).
   // Timed from DOMContentLoaded, not "load", so slow images or fonts can't delay it.
   var seen = false;
-  try {
-    seen = localStorage.getItem("kayal-offers-seen") === "1";
-  } catch (e) {}
+  try { seen = localStorage.getItem("kayal-offers-seen") === "1"; } catch (e) {}
   var forced = /[?&]offers(\b|=)/.test(location.search);
   if (!seen || forced) {
     var launch = function () {
       setTimeout(function () {
         openOffers(null);
-        try {
-          localStorage.setItem("kayal-offers-seen", "1");
-        } catch (e) {}
+        try { localStorage.setItem("kayal-offers-seen", "1"); } catch (e) {}
       }, 2200);
     };
-    if (document.readyState === "loading")
-      document.addEventListener("DOMContentLoaded", launch);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", launch);
     else launch();
   }
 })();
-//
+
+// Photos that haven't been added yet: hide the broken-image text so the gradient behind shows cleanly
+document.querySelectorAll(".pkg-art img, .fleet-stage img").forEach(function (img) {
+  var hide = function () { img.classList.add("img-missing"); };
+  if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) hide();
+  img.addEventListener("error", hide);
+  img.addEventListener("load", function () { img.classList.remove("img-missing"); });
+});
