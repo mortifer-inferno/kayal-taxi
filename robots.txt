@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mortifer-inferno.github.io/kayal-taxi/sitemap.xml
