@@ -1106,3 +1106,55 @@ document.querySelectorAll(".pkg-art img, .fleet-stage img").forEach(function (im
   img.addEventListener("error", hide);
   img.addEventListener("load", function () { img.classList.remove("img-missing"); });
 });
+
+// ============================================================
+// New hero: rotating destination word + pointer parallax
+// ============================================================
+(function () {
+  var stage = document.getElementById("stage");
+  if (!stage) return;
+
+  var words = stage.querySelectorAll(".rotor span");
+  var w = 0;
+  if (words.length) {
+    words[0].classList.add("on");
+    if (!prefersReducedMotion) {
+      setInterval(function () {
+        var cur = words[w];
+        cur.classList.remove("on");
+        cur.classList.add("out");
+        w = (w + 1) % words.length;
+        words[w].classList.remove("out");
+        words[w].classList.add("on");
+        setTimeout(function () { cur.classList.remove("out"); }, 600);
+      }, 2400);
+    }
+  }
+
+  var scene = stage.querySelector(".scene");
+  if (prefersReducedMotion && scene && scene.pauseAnimations) scene.pauseAnimations();
+
+  if (prefersReducedMotion || !supportsHover) return;
+  var layers = Array.prototype.slice.call(stage.querySelectorAll("[data-depth]"));
+  var tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+
+  function step() {
+    cx += (tx - cx) * 0.08;
+    cy += (ty - cy) * 0.08;
+    layers.forEach(function (l) {
+      var d = parseFloat(l.getAttribute("data-depth"));
+      l.style.transform = "translate(" + (-cx * d).toFixed(2) + "px," + (-cy * d * 0.6).toFixed(2) + "px)";
+    });
+    if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) requestAnimationFrame(step);
+    else running = false;
+  }
+  function kick() { if (!running) { running = true; requestAnimationFrame(step); } }
+
+  stage.addEventListener("mousemove", function (e) {
+    var r = stage.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width - 0.5;
+    ty = (e.clientY - r.top) / r.height - 0.5;
+    kick();
+  });
+  stage.addEventListener("mouseleave", function () { tx = 0; ty = 0; kick(); });
+})();
