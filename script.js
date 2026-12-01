@@ -1158,3 +1158,140 @@ document.querySelectorAll(".pkg-art img, .fleet-stage img").forEach(function (im
   });
   stage.addEventListener("mouseleave", function () { tx = 0; ty = 0; kick(); });
 })();
+
+// ============================================================
+// Voyage hero: tap a stop, the car drives there, the card updates
+// ============================================================
+(function () {
+  var root = document.getElementById("voyage");
+  if (!root || typeof DEST === "undefined") return;
+
+  var IDS = ["kochi", "alleppey", "munnar", "thekkady", "kovalam"];
+  var LABELS = ["Fort Kochi", "Alleppey", "Munnar", "Thekkady", "Kovalam"];
+  var FRAC = [0, 0.27, 0.52, 0.77, 1];
+  var NS = "http://www.w3.org/2000/svg";
+  var base = root.querySelector(".route-base");
+  var done = root.querySelector(".route-done");
+  var pinsG = root.querySelector(".pins");
+  var car = root.querySelector(".v-car");
+  var card = document.getElementById("v-card");
+  var progress = document.getElementById("v-progress");
+  var len = base.getTotalLength();
+  var lens = FRAC.map(function (f) { return f * len; });
+  var cur = -1, curLen = 0, tween = null, segs = [];
+
+  done.style.strokeDasharray = len;
+
+  // Pins sit on the route at fixed fractions of its length
+  var pins = IDS.map(function (id, i) {
+    var p = base.getPointAtLength(lens[i]);
+    var g = document.createElementNS(NS, "g");
+    g.setAttribute("class", "pin");
+    g.setAttribute("role", "button");
+    g.setAttribute("tabindex", "0");
+    g.setAttribute("aria-label", "Preview " + DEST[id].name);
+    g.setAttribute("transform", "translate(" + p.x.toFixed(1) + " " + p.y.toFixed(1) + ")");
+    var left = p.x < 340;
+    g.innerHTML = '<circle class="pin-ring" r="16"></circle><circle class="pin-dot" r="7"></circle>' +
+      '<text x="' + (left ? 18 : -18) + '" y="5" text-anchor="' + (left ? "start" : "end") + '">' + LABELS[i] + "</text>";
+    g.addEventListener("click", function () { select(i, true); });
+    g.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(i, true); }
+    });
+    pinsG.appendChild(g);
+    return g;
+  });
+
+  // Story-style progress bars under the card
+  IDS.forEach(function (id, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "v-seg";
+    b.setAttribute("aria-label", "Show " + LABELS[i]);
+    b.innerHTML = "<span></span>";
+    b.addEventListener("click", function () { select(i, true); });
+    progress.appendChild(b);
+    segs.push(b.firstChild);
+  });
+
+  function setCar(L) {
+    curLen = L;
+    var p = base.getPointAtLength(L);
+    var a = base.getPointAtLength(Math.max(0, L - 2));
+    var b = base.getPointAtLength(Math.min(len, L + 2));
+    var ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+    var dir = Math.abs(ang) > 90 ? -1 : 1;                 // face the way it is travelling
+    var tilt = Math.max(-28, Math.min(28, dir === 1 ? ang : ang > 0 ? ang - 180 : ang + 180));
+    car.setAttribute("transform", "translate(" + p.x.toFixed(1) + " " + p.y.toFixed(1) + ") rotate(" + tilt.toFixed(1) + ") translate(0 -24) scale(" + dir + " 1)");
+    done.style.strokeDashoffset = len - L;
+  }
+
+  function driveTo(target) {
+    if (tween) cancelAnimationFrame(tween);
+    if (prefersReducedMotion) { setCar(target); return; }
+    var from = curLen, t0 = null, dur = 1300;
+    function frame(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min((t - t0) / dur, 1);
+      var e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      setCar(from + (target - from) * e);
+      if (k < 1) tween = requestAnimationFrame(frame);
+    }
+    tween = requestAnimationFrame(frame);
+  }
+
+  function fillCard(i) {
+    var d = DEST[IDS[i]];
+    card.querySelector(".v-count").textContent = "0" + (i + 1) + " / 0" + IDS.length;
+    card.querySelector(".v-tag").textContent = d.tag;
+    card.querySelector(".v-name").textContent = d.name;
+    card.querySelector(".v-line").textContent = d.tagline;
+    card.querySelector(".v-facts").innerHTML = d.facts.slice(0, 2).map(function (f) {
+      return "<span>" + f[0] + "<b>" + f[1] + "</b></span>";
+    }).join("");
+    card.querySelector(".v-add").setAttribute("data-add", IDS[i]);
+    if (typeof syncPlans === "function") syncPlans();
+  }
+
+  var elapsed = 0;
+  function select(i, manual) {
+    if (i === cur) { if (manual) openDest(IDS[i], card.querySelector(".v-explore")); return; }
+    var first = cur === -1;
+    cur = i;
+    elapsed = 0;
+    pins.forEach(function (p, k) { p.classList.toggle("on", k === i); });
+    driveTo(lens[i]);
+    if (first || prefersReducedMotion) { fillCard(i); return; }
+    card.classList.add("swap");
+    setTimeout(function () { fillCard(i); card.classList.remove("swap"); }, 220);
+  }
+
+  card.querySelector(".v-explore").addEventListener("click", function (e) {
+    openDest(IDS[cur], e.currentTarget);
+  });
+  card.querySelector(".v-add").addEventListener("click", function () { togglePlan(IDS[cur]); });
+
+  setCar(0);
+  select(0, false);
+
+  // Gentle autoplay: pauses on hover/focus, when off-screen, or while a dialog is open
+  if (prefersReducedMotion) return;
+  var DUR = 5200, last = 0, paused = false, visible = true;
+  var zone = root.querySelector(".v-right");
+  ["mouseenter", "focusin"].forEach(function (ev) { zone.addEventListener(ev, function () { paused = true; }); });
+  ["mouseleave", "focusout"].forEach(function (ev) { zone.addEventListener(ev, function () { paused = false; }); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(root);
+  }
+  function loop(t) {
+    var dt = last ? Math.min(t - last, 100) : 0;
+    last = t;
+    if (!paused && visible && !document.hidden && !document.body.classList.contains("modal-open")) elapsed += dt;
+    if (elapsed >= DUR) select((cur + 1) % IDS.length, false);
+    segs.forEach(function (s, k) {
+      s.style.setProperty("--fill", (k < cur ? 100 : k === cur ? Math.min(elapsed / DUR, 1) * 100 : 0) + "%");
+    });
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
