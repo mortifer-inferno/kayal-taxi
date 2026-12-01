@@ -1929,3 +1929,9 @@ body.has-plans .fab { bottom: 92px; }
 .dm-panel::-webkit-scrollbar { width: 10px; }
 .dm-panel::-webkit-scrollbar-track { background: var(--ivory); }
 .dm-panel::-webkit-scrollbar-thumb { border-color: var(--ivory); }
+
+/* ================= Beyond Kerala row (4 cards) ================= */
+#beyond .pkg-row { grid-template-columns: 1fr 1fr; gap: 26px; }
+@media (min-width: 1100px) { #beyond .pkg-row { grid-template-columns: repeat(4, 1fr); gap: 22px; } #beyond .pkg-body h3 { font-size: 1.4rem; } #beyond .pkg-foot { flex-wrap: wrap; } }
+@media (max-width: 620px) { #beyond .pkg-row { grid-template-columns: 1fr; } }
+.img-missing { visibility: hidden; }  /* a photo that hasn't been added yet shows the gradient instead of broken-image text */
