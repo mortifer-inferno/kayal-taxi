@@ -1935,3 +1935,23 @@ body.has-plans .fab { bottom: 92px; }
 @media (min-width: 1100px) { #beyond .pkg-row { grid-template-columns: repeat(4, 1fr); gap: 22px; } #beyond .pkg-body h3 { font-size: 1.4rem; } #beyond .pkg-foot { flex-wrap: wrap; } }
 @media (max-width: 620px) { #beyond .pkg-row { grid-template-columns: 1fr; } }
 .img-missing { visibility: hidden; }  /* a photo that hasn't been added yet shows the gradient instead of broken-image text */
+
+/* ================= Footer credit tag ================= */
+.foot-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.credit-tag {
+  display: inline-flex; align-items: center; gap: 9px; padding: 8px 16px; border-radius: 999px;
+  border: 1px solid rgba(227, 198, 117, .45); color: var(--cream); font-size: .84rem; white-space: nowrap;
+  transition: background .3s ease, border-color .3s ease, color .3s ease, transform .25s ease;
+}
+.credit-tag strong { font-weight: 600; color: var(--gold-soft); letter-spacing: .04em; transition: color .3s ease; }
+.credit-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(227, 198, 117, .6); animation: credit-pulse 2.8s ease-out infinite; }
+.credit-arrow { display: inline-block; transition: transform .3s ease; }
+.credit-tag:hover { background: var(--gold); border-color: var(--gold); color: var(--espresso); transform: translateY(-2px); }
+.credit-tag:hover strong { color: var(--espresso); }
+.credit-tag:hover .credit-arrow { transform: translate(3px, -3px); }
+.credit-tag:hover .credit-dot { background: var(--espresso); animation: none; }
+.credit-tag:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 3px; }
+@keyframes credit-pulse { 0% { box-shadow: 0 0 0 0 rgba(227, 198, 117, .6); } 70%, 100% { box-shadow: 0 0 0 8px rgba(227, 198, 117, 0); } }
+@media (prefers-reduced-motion: reduce) { .credit-dot { animation: none; } }
+@media (max-width: 640px) { .foot-bottom { flex-direction: column; align-items: flex-start; } }
+@media (min-width: 641px) { .foot-bottom { padding-right: 96px; } } /* keeps the tag clear of the floating buttons */
