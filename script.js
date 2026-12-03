@@ -1295,3 +1295,177 @@ document.querySelectorAll(".pkg-art img, .fleet-stage img").forEach(function (im
   }
   requestAnimationFrame(loop);
 })();
+
+// "Popular taxi routes": tapping a route prefills the transfer form and shows its fare estimate
+document.querySelectorAll(".route-card a[data-route]").forEach(function (a) {
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    var tab = document.querySelector('.tab[data-tab="transfer"]');
+    if (tab) tab.click();
+    var sel = document.getElementById("t-route");
+    if (sel) {
+      sel.value = a.getAttribute("data-route");
+      sel.dispatchEvent(new Event("change"));
+    }
+    var book = document.getElementById("book");
+    if (book) book.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+
+// ============================================================
+// Ticket hero: a fanned stack of trip passes
+// ============================================================
+(function () {
+  var root = document.getElementById("th");
+  var stack = document.getElementById("th-stack");
+  if (!root || !stack || typeof DEST === "undefined") return;
+
+  var TRIPS = [
+    { id: "munnar", code: "MUN", city: "Munnar" },
+    { id: "alleppey", code: "ALP", city: "Alleppey" },
+    { id: "kovalam", code: "KVM", city: "Kovalam" },
+    { id: "thekkady", code: "TEK", city: "Thekkady" },
+    { id: "ooty", code: "OOT", city: "Ooty" }
+  ];
+  var N = TRIPS.length, cur = 0, tickets = [];
+  var logo = '<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 27c5-3 9-3 13 0s9 3 13 0"/><path d="M22 8v15"/><path d="M13 16c4 3 14 3 18 0"/></svg>';
+  var car = '<svg viewBox="0 0 48 30" aria-hidden="true"><path d="M2 22q2-12 12-13h14q8 0 12 8l6 2q3 1 3 4v3H2z" fill="#C9A13C"/><path d="M15 11h12q5 0 8 6H13z" fill="#0B3B36"/><circle cx="14" cy="25" r="4.5" fill="#0B3B36"/><circle cx="37" cy="25" r="4.5" fill="#0B3B36"/></svg>';
+
+  TRIPS.forEach(function (t) {
+    var d = DEST[t.id];
+    var el = document.createElement("article");
+    el.className = "ticket";
+    el.setAttribute("role", "button");
+    el.setAttribute("tabindex", "-1");
+    el.setAttribute("aria-label", "Explore " + d.name);
+    el.innerHTML =
+      '<div class="t-face">' +
+        '<div class="t-top"><span class="t-brand">' + logo + 'Kayal</span><span class="t-pass">Chauffeur pass</span></div>' +
+        '<div class="t-route"><div><b>COK</b><small>Kochi</small></div><div class="t-line"><i></i>' + car + '</div><div><b>' + t.code + '</b><small>' + t.city + '</small></div></div>' +
+        '<div class="t-info">' +
+          '<div><small>Trip</small><strong>' + d.tag + '</strong></div>' +
+          '<div><small>' + d.facts[0][0] + '</small><strong>' + d.facts[0][1] + '</strong></div>' +
+          '<div><small>' + d.facts[1][0] + '</small><strong>' + d.facts[1][1] + '</strong></div>' +
+          '<div><small>Includes</small><strong>Fuel &amp; tolls</strong></div>' +
+        '</div>' +
+        '<p class="t-copy">' + d.tagline + '</p>' +
+        '<div class="t-perf"></div>' +
+        '<div class="t-stub"><span class="t-bars"></span><span class="t-go">Explore →</span></div>' +
+      '</div>';
+    el.addEventListener("click", function () {
+      var pos = tickets.indexOf(el);
+      var rel = (pos - cur + N) % N;
+      if (rel === 0) openDest(t.id, el);
+      else if (rel < 3) show(pos, true);
+    });
+    el.addEventListener("keydown", function (e) {
+      if ((e.key === "Enter" || e.key === " ") && tickets.indexOf(el) === cur) { e.preventDefault(); openDest(t.id, el); }
+      if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1, true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1, true); }
+    });
+    stack.appendChild(el);
+    tickets.push(el);
+  });
+
+  var count = document.getElementById("th-count");
+  var elapsed = 0;
+  function show(i, manual) {
+    cur = (i + N) % N;
+    elapsed = 0;
+    tickets.forEach(function (el, k) {
+      var rel = (k - cur + N) % N;
+      el.setAttribute("data-pos", rel);
+      el.setAttribute("tabindex", rel === 0 ? "0" : "-1");
+      el.setAttribute("aria-hidden", rel > 2 ? "true" : "false");
+      if (rel !== 0) { var f = el.firstChild; f.style.transform = ""; }
+    });
+    count.textContent = "0" + (cur + 1) + " / 0" + N;
+  }
+  document.getElementById("th-prev").addEventListener("click", function () { show(cur - 1, true); });
+  document.getElementById("th-next").addEventListener("click", function () { show(cur + 1, true); });
+  show(0, false);
+
+  if (prefersReducedMotion) return;
+
+  // Autoplay: pauses on hover/focus, when off-screen, or while a dialog is open
+  var paused = false, visible = true, last = 0, DUR = 5000;
+  var zone = root.querySelector(".th-right");
+  ["mouseenter", "focusin"].forEach(function (ev) { zone.addEventListener(ev, function () { paused = true; }); });
+  ["mouseleave", "focusout"].forEach(function (ev) { zone.addEventListener(ev, function () { paused = false; }); });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(root);
+  (function loop(t) {
+    var dt = last ? Math.min(t - last, 100) : 0;
+    last = t;
+    if (!paused && visible && !document.hidden && !document.body.classList.contains("modal-open")) elapsed += dt;
+    if (elapsed >= DUR) show(cur + 1, false);
+    requestAnimationFrame(loop);
+  })(0);
+
+  // Pointer effects: the front ticket tilts with a moving sheen; sun and hills drift for depth
+  if (!supportsHover) return;
+  var layers = Array.prototype.slice.call(root.querySelectorAll("[data-depth]"));
+  var tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+  function step() {
+    cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+    layers.forEach(function (l) {
+      var d = parseFloat(l.getAttribute("data-depth"));
+      l.style.transform = "translate(" + (-cx * d).toFixed(2) + "px," + (-cy * d * 0.5).toFixed(2) + "px)";
+    });
+    if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) requestAnimationFrame(step); else running = false;
+  }
+  root.addEventListener("mousemove", function (e) {
+    var r = root.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width - 0.5; ty = (e.clientY - r.top) / r.height - 0.5;
+    if (!running) { running = true; requestAnimationFrame(step); }
+    var front = tickets[cur], face = front.firstChild, b = front.getBoundingClientRect();
+    var px = (e.clientX - b.left) / b.width, py = (e.clientY - b.top) / b.height;
+    if (px >= 0 && px <= 1 && py >= 0 && py <= 1) {
+      face.style.transform = "perspective(900px) rotateX(" + ((0.5 - py) * 10).toFixed(2) + "deg) rotateY(" + ((px - 0.5) * 12).toFixed(2) + "deg)";
+      face.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+      face.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+    } else face.style.transform = "";
+  });
+  root.addEventListener("mouseleave", function () { tx = 0; ty = 0; if (!running) { running = true; requestAnimationFrame(step); } tickets[cur].firstChild.style.transform = ""; });
+})();
+
+// ============================================================
+// 3D depth hero: the whole scene turns with the pointer
+// ============================================================
+(function () {
+  var root = document.getElementById("dp");
+  var world = document.getElementById("d-world");
+  if (!root || !world) return;
+
+  root.querySelectorAll(".d-pin").forEach(function (b) {
+    b.addEventListener("click", function () { if (typeof openDest === "function") openDest(b.getAttribute("data-id"), b); });
+  });
+
+  if (prefersReducedMotion) {
+    root.querySelectorAll("svg").forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
+    return;
+  }
+
+  var tx = 0, ty = 0, cx = 0, cy = 0, lastMove = -99999, visible = true;
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(root);
+
+  root.addEventListener("mousemove", function (e) {
+    var r = root.getBoundingClientRect();
+    tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    lastMove = performance.now();
+  });
+  root.addEventListener("mouseleave", function () { lastMove = performance.now() - 1500; });
+
+  (function loop(t) {
+    if (visible && !document.hidden) {
+      if (t - lastMove > 2500) {            // idle (and on touch screens): a slow, gentle sway
+        tx = Math.sin(t / 3200) * 0.55;
+        ty = Math.cos(t / 4300) * 0.25;
+      }
+      cx += (tx - cx) * 0.06;
+      cy += (ty - cy) * 0.06;
+      world.style.transform = "rotateX(" + (-cy * 4.5).toFixed(3) + "deg) rotateY(" + (cx * 9).toFixed(3) + "deg)";
+    }
+    requestAnimationFrame(loop);
+  })(0);
+})();
