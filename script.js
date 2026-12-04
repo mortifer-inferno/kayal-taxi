@@ -1469,3 +1469,316 @@ document.querySelectorAll(".route-card a[data-route]").forEach(function (a) {
     requestAnimationFrame(loop);
   })(0);
 })();
+
+// ============================================================
+// Real 3D scene hero (built from CSS 3D solids, no libraries)
+// ============================================================
+(function () {
+  var root = document.getElementById("w3");
+  var world = document.getElementById("w3-world");
+  if (!root || !world) return;
+
+  var D2R = Math.PI / 180;
+  function rgb(hex) { var n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+  function shade(hex, k) { var c = rgb(hex); return "rgb(" + Math.min(255, Math.round(c[0] * k)) + "," + Math.min(255, Math.round(c[1] * k)) + "," + Math.min(255, Math.round(c[2] * k)) + ")"; }
+  function el(cls) { var d = document.createElement("div"); d.className = cls; return d; }
+  function grp(x, y, z, extra) { var g = el("g"); g.style.transform = "translate3d(" + x + "px," + (-y) + "px," + z + "px)" + (extra ? " " + extra : ""); return g; }
+  // centred face
+  function face(w, h, bg, tf, extra) { var f = el("f" + (extra || "")); f.style.cssText = "width:" + w + "px;height:" + h + "px;margin:" + (-h / 2) + "px 0 0 " + (-w / 2) + "px;background:" + bg + ";transform:" + tf; return f; }
+  // face whose bottom-centre sits on the origin
+  function foot(w, h, bg, tf, clip, extra) { var f = el("f" + (extra || "")); f.style.cssText = "width:" + w + "px;height:" + h + "px;margin:" + (-h) + "px 0 0 " + (-w / 2) + "px;background:" + bg + ";transform-origin:50% 100%;transform:" + tf + (clip ? ";clip-path:" + clip : ""); return f; }
+
+  function box(w, h, d, c, x, y, z, extra) {
+    var top = c.top || c, side = c.side || c, g = grp(x || 0, y || 0, z || 0, extra), ty = "translateY(" + (-h / 2) + "px) ";
+    g.appendChild(face(w, h, shade(side, .86), ty + "translateZ(" + d / 2 + "px)"));
+    g.appendChild(face(w, h, shade(side, .62), ty + "rotateY(180deg) translateZ(" + d / 2 + "px)"));
+    g.appendChild(face(d, h, shade(side, .74), ty + "rotateY(90deg) translateZ(" + w / 2 + "px)"));
+    g.appendChild(face(d, h, shade(side, .68), ty + "rotateY(-90deg) translateZ(" + w / 2 + "px)"));
+    g.appendChild(face(w, d, shade(top, 1.04), ty + "rotateX(90deg) translateZ(" + h / 2 + "px)"));
+    g.appendChild(face(w, d, shade(side, .45), ty + "rotateX(-90deg) translateZ(" + h / 2 + "px)"));
+    return g;
+  }
+  function light(ang) { return 0.6 + 0.4 * (0.5 + 0.5 * Math.cos((ang - 35) * D2R)); }
+  function pyr(n, r, h, color, x, y, z, extra) {
+    var g = grp(x || 0, y || 0, z || 0, extra), a = r * Math.cos(Math.PI / n), bw = 2 * r * Math.sin(Math.PI / n);
+    var al = Math.atan2(a, h) / D2R, L = Math.sqrt(a * a + h * h);
+    for (var i = 0; i < n; i++) {
+      var ang = (360 / n) * i;
+      g.appendChild(foot(bw + 0.6, L, shade(color, light(ang)), "rotateY(" + ang + "deg) translateZ(" + a + "px) rotateX(" + al + "deg)", "polygon(0 100%,100% 100%,50% 0)"));
+    }
+    return g;
+  }
+  function prism(n, r, h, color, x, y, z, extra) {
+    var g = grp(x || 0, y || 0, z || 0, extra), a = r * Math.cos(Math.PI / n), bw = 2 * r * Math.sin(Math.PI / n);
+    for (var i = 0; i < n; i++) {
+      var ang = (360 / n) * i;
+      g.appendChild(foot(bw + 0.6, h, shade(color, light(ang)), "rotateY(" + ang + "deg) translateZ(" + a + "px)"));
+    }
+    var pts = [];
+    for (var j = 0; j < n; j++) { var t = (j / n) * 2 * Math.PI; pts.push((50 + 50 * Math.cos(t)).toFixed(1) + "% " + (50 + 50 * Math.sin(t)).toFixed(1) + "%"); }
+    g.appendChild(face(2 * r, 2 * r, shade(color, 1.08), "translateY(" + (-h) + "px) rotateX(90deg)").appendChild(document.createTextNode("")) && (function () {
+      var c = face(2 * r, 2 * r, shade(color, 1.08), "translateY(" + (-h) + "px) rotateX(90deg)"); c.style.clipPath = "polygon(" + pts.join(",") + ")"; return c; })());
+    return g;
+  }
+  function plane(w, d, color, x, y, z, rotY) { return face(w, d, color, "translate3d(" + x + "px," + (-y) + "px," + z + "px) rotateY(" + (rotY || 0) + "deg) rotateX(90deg)", " two"); }
+  function leaf(len, wid, color, angY, droop) {
+    var f = el("f two"); f.style.cssText = "width:" + len + "px;height:" + wid + "px;margin:" + (-wid / 2) + "px 0 0 0;background:" + color + ";transform-origin:0 50%;transform:rotateY(" + angY + "deg) rotateZ(" + droop + "deg) rotateX(90deg);clip-path:polygon(0 42%,28% 4%,100% 50%,28% 96%,0 58%)";
+    return f;
+  }
+
+  // ---------- palette ----------
+  var GRASS = "#78C46F", SOIL = "#9A6A40", WATER = "#3FB6C8", ROAD = "#4D5E60", GOLD = "#E8BC45";
+
+  var island = grp(0, 0, 0); world.appendChild(island);
+  var bob = grp(0, 0, 0); island.appendChild(bob);
+
+  // floating island: grass slab on an upside-down rock cone
+  bob.appendChild(box(640, 34, 640, { top: GRASS, side: SOIL }, 0, 0, 0));
+  var under = pyr(4, 453, 250, "#8A5C37", 0, 0, 0, "rotateY(45deg) rotateX(180deg)");
+  under.style.transform = "translate3d(0px,0px,0px) translateY(0px) rotateY(45deg) rotateX(180deg)";
+  bob.appendChild(under);
+  var G = grp(0, 34, 0); bob.appendChild(G);         // everything stands on the grass (y = 34)
+
+  // pond
+  G.appendChild(box(260, 3, 176, WATER, -20, 0, 10));
+  // ring road + dashes
+  var RX = 232, RZ = 205, CX = 0, CZ = 10, N = 64, i;
+  for (i = 0; i < N; i++) {
+    var t = (i / N) * 2 * Math.PI, x = CX + RX * Math.cos(t), z = CZ + RZ * Math.sin(t);
+    var dx = -RX * Math.sin(t), dz = RZ * Math.cos(t), phi = -Math.atan2(dz, dx) / D2R;
+    G.appendChild(plane(27, 34, ROAD, x, 1.2, z, phi));
+    if (i % 2 === 0) G.appendChild(plane(11, 2.4, "#F2D77E", x, 1.6, z, phi));
+  }
+
+  // tea-terrace hill (Munnar)
+  var hill = grp(150, 0, -238); hill.className += " hit"; hill.setAttribute("data-go", "munnar");
+  [[150, "#5FB162"], [120, "#7CCB70"], [92, "#5FB162"], [64, "#7CCB70"]].forEach(function (s, k) {
+    hill.appendChild(box(s[0], 16, s[0], s[1], 0, k * 16, 0));
+  });
+  hill.appendChild(box(18, 12, 16, "#F2E3BF", 0, 64, 0)); hill.appendChild(pyr(4, 17, 10, "#C99A52", 0, 76, 0, "rotateY(45deg)"));
+  G.appendChild(hill);
+  // tall mountains behind
+  var mt = grp(-170, 0, -248); mt.appendChild(pyr(5, 125, 210, "#6FA3A8", 0, 0, 0)); mt.appendChild(pyr(5, 32, 54, "#F4F7F2", 0, 156, 0)); G.appendChild(mt);
+  var mt2 = grp(-60, 0, -290); mt2.appendChild(pyr(5, 80, 130, "#5E9398", 0, 0, 0)); G.appendChild(mt2);
+
+  // palms
+  function palm(x, z, lean, hgt) {
+    var p = grp(x, 0, z, "rotateY(" + (x * 3 % 360) + "deg)"), t = grp(0, 0, 0, "rotateZ(" + lean + "deg)");
+    t.appendChild(prism(6, 6, hgt, "#8B5A33", 0, 0, 0));
+    var top = grp(0, hgt, 0);
+    for (var k = 0; k < 7; k++) top.appendChild(leaf(74 + (k % 2) * 14, 26, k % 2 ? "#2F9D55" : "#3DB468", k * 51.4, 22 + (k % 3) * 7));
+    [0, 120, 240].forEach(function (a) { top.appendChild(box(6, 6, 6, "#5B3A1E", 6 * Math.cos(a * D2R), -3, 6 * Math.sin(a * D2R))); });
+    t.appendChild(top); p.appendChild(t); G.appendChild(p);
+  }
+  palm(285, 70, -7, 104); palm(300, -25, 5, 92); palm(-285, 70, 6, 100); palm(-270, 175, -5, 88); palm(255, 175, 4, 96);
+
+  // lighthouse (Kovalam)
+  var lh = grp(190, 0, 262); lh.className += " hit"; lh.setAttribute("data-go", "kovalam");
+  lh.appendChild(prism(8, 19, 30, "#F6F3EA", 0, 0, 0)); lh.appendChild(prism(8, 16.5, 24, "#D9483B", 0, 30, 0));
+  lh.appendChild(prism(8, 14.5, 24, "#F6F3EA", 0, 54, 0)); lh.appendChild(prism(8, 12.5, 22, "#D9483B", 0, 78, 0));
+  lh.appendChild(box(36, 4, 36, "#4A4F54", 0, 100, 0)); lh.appendChild(prism(8, 9, 14, "#FFE9A0", 0, 104, 0));
+  lh.appendChild(pyr(8, 12, 13, "#D9483B", 0, 118, 0));
+  var beam = grp(0, 111, 0); var bm = face(120, 16, "linear-gradient(90deg,rgba(255,240,170,.9),rgba(255,240,170,0))", "translateX(60px) rotateX(90deg)", " two"); beam.appendChild(bm); lh.appendChild(beam);
+  G.appendChild(lh);
+
+  // houseboat (Alleppey)
+  var hb = grp(-20, 3, 10); hb.className += " hit"; hb.setAttribute("data-go", "alleppey");
+  var hbIn = grp(0, 0, 0); hb.appendChild(hbIn);
+  hbIn.appendChild(box(120, 12, 40, "#5A3A24", 0, 0, 0));
+  hbIn.appendChild(box(98, 15, 32, { top: "#F1E3C2", side: "#F1E3C2" }, 0, 12, 0));
+  [-30, -10, 10, 30].forEach(function (wx) { hbIn.appendChild(box(9, 7, 1.5, "#FFD97A", wx, 17, 16.6)); hbIn.appendChild(box(9, 7, 1.5, "#FFD97A", wx, 17, -16.6)); });
+  // thatched roof: two slopes and two gables
+  var roof = grp(0, 27, 0), rw = 106, rd = 40, rh = 20, sl = Math.sqrt(rh * rh + (rd / 2) * (rd / 2)), ra = Math.atan2(rd / 2, rh) / D2R;
+  roof.appendChild(foot(rw, sl, shade("#C99A52", 1), "translateZ(" + rd / 2 + "px) rotateX(" + ra + "deg)", null, " two"));
+  roof.appendChild(foot(rw, sl, shade("#B8873F", 1), "rotateY(180deg) translateZ(" + rd / 2 + "px) rotateX(" + ra + "deg)", null, " two"));
+  [-1, 1].forEach(function (sx) { roof.appendChild(foot(rd, rh, shade("#A87636", 1), "translateX(" + sx * rw / 2 + "px) rotateY(" + sx * 90 + "deg)", "polygon(0 100%,100% 100%,50% 0)", " two")); });
+  hbIn.appendChild(roof); G.appendChild(hb);
+
+  // Chinese fishing net (Kochi), hanging over the island's edge
+  var net = grp(-190, 0, 306, "rotateY(90deg)"); net.className += " hit"; net.setAttribute("data-go", "kochi");
+  net.appendChild(box(70, 6, 46, "#8B5A33", 0, 0, 0));
+  net.appendChild(box(5, 78, 5, "#7A4A28", -14, 6, 10, "rotateZ(-10deg)")); net.appendChild(box(5, 78, 5, "#7A4A28", -14, 6, -10, "rotateZ(-10deg)"));
+  var arm = grp(-26, 80, 0, "rotateZ(24deg)"); arm.appendChild(box(120, 4, 4, "#6B4020", 55, 0, 0)); net.appendChild(arm);
+  var netg = grp(80, 18, 0); var nf = face(58, 58, "repeating-linear-gradient(0deg,rgba(40,30,20,.75) 0 2px,transparent 2px 8px),repeating-linear-gradient(90deg,rgba(40,30,20,.75) 0 2px,transparent 2px 8px),rgba(230,220,190,.25)", "rotateX(90deg)", " two");
+  netg.appendChild(nf); net.appendChild(netg); G.appendChild(net);
+
+  // the taxi
+  var car = grp(0, 1, 0); car.className += " hit"; car.setAttribute("data-go", "book");
+  var cb = grp(0, 0, 0, "scale3d(1.5,1.5,1.5)"); car.appendChild(cb);
+  cb.appendChild(box(46, 9, 22, { top: GOLD, side: GOLD }, 0, 3, 0)); cb.appendChild(box(22, 9, 18, { top: "#E8BC45", side: "#2C4F5E" }, -3, 12, 0));
+  [[-14, 11], [14, 11], [-14, -11], [14, -11]].forEach(function (w) { cb.appendChild(box(8, 8, 4, "#1F2528", w[0], 0, w[1])); });
+  cb.appendChild(box(2, 3, 5, "#FFF3B0", 23.5, 8, 6)); cb.appendChild(box(2, 3, 5, "#FFF3B0", 23.5, 8, -6));
+  G.appendChild(car);
+
+  // sun (crossed glowing discs) and clouds
+  var sun = grp(250, 340, -150); var sunSpin = grp(0, 0, 0); sun.appendChild(sunSpin);
+  var orb = "radial-gradient(circle,#FFFDF0 0,#FFE9A0 42%,rgba(255,214,110,.55) 62%,rgba(255,214,110,0) 72%)";
+  [0, 60, 120].forEach(function (a) { sunSpin.appendChild(face(190, 190, orb, "rotateY(" + a + "deg)", " two").cloneNode(true)); });
+  sunSpin.appendChild(face(190, 190, orb, "rotateX(90deg)", " two"));
+  world.appendChild(sun);
+  var clouds = [];
+  [[-300, 300, -80, 1], [200, 380, 160, .8], [-60, 430, -200, 1.15]].forEach(function (c) {
+    var cg = grp(c[0], c[1], c[2], "scale3d(" + c[3] + "," + c[3] + "," + c[3] + ")");
+    [[0, 0, 0, 90, 22, 46], [-38, -2, 8, 56, 18, 38], [40, -3, -6, 60, 20, 40], [4, 14, 0, 50, 18, 34]].forEach(function (p) { cg.appendChild(box(p[3], p[4], p[5], "#FFFFFF", p[0], p[1], p[2])); });
+    world.appendChild(cg); clouds.push({ g: cg, x: c[0], y: c[1], z: c[2], s: c[3], v: 6 + Math.random() * 6 });
+  });
+
+  // ---------- motion ----------
+  var reduce = prefersReducedMotion, angle = -32, tilt = -30, tAng = angle, tTilt = tilt, mx = 0, my = 0;
+  var dragging = false, moved = 0, lastX = 0, lastInteract = -99999, visible = true, carT = 0.15, scale = 1;
+  function fit() { var w = root.clientWidth, h = root.clientHeight; scale = Math.min(w / 880, h / 560) * 1.02; }
+  fit(); window.addEventListener("resize", fit);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(root);
+
+  root.addEventListener("pointermove", function (e) {
+    var r = root.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - 0.5; my = (e.clientY - r.top) / r.height - 0.5;
+    if (dragging) { var dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx); tAng += dx * 0.45; angle += (tAng - angle) * 0.0; lastInteract = performance.now(); }
+  });
+  root.addEventListener("pointerdown", function (e) { dragging = true; moved = 0; lastX = e.clientX; });
+  window.addEventListener("pointerup", function () { dragging = false; });
+  root.addEventListener("click", function (e) {
+    if (moved > 6) return;
+    var hit = e.target.closest && e.target.closest("[data-go]"); if (!hit) return;
+    var go = hit.getAttribute("data-go");
+    if (go === "book") { var tab = document.querySelector('.tab[data-tab="transfer"]'); if (tab) tab.click(); var b = document.getElementById("book"); if (b) b.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    else if (typeof openDest === "function") openDest(go, hit);
+  });
+
+  function carPos(t) {
+    var a = t * 2 * Math.PI, x = CX + RX * Math.cos(a), z = CZ + RZ * Math.sin(a);
+    var dx = -RX * Math.sin(a), dz = RZ * Math.cos(a);
+    car.style.transform = "translate3d(" + x.toFixed(1) + "px," + (-35) + "px," + z.toFixed(1) + "px) rotateY(" + (-Math.atan2(dz, dx) / D2R).toFixed(1) + "deg)";
+  }
+  carPos(carT);
+
+  var last = 0;
+  function frame(ts) {
+    var dt = last ? Math.min(ts - last, 50) : 16; last = ts;
+    if (visible && !document.hidden) {
+      if (!reduce) {
+        if (!dragging && ts - lastInteract > 2200) tAng += dt * 0.006;        // slow turntable
+        carT = (carT + dt / 24000) % 1; carPos(carT);
+        bob.style.transform = "translateY(" + (Math.sin(ts / 1100) * 7).toFixed(2) + "px)";
+        hbIn.style.transform = "translateY(" + (Math.sin(ts / 700) * 1.6).toFixed(2) + "px)";
+        sunSpin.style.transform = "rotateY(" + ((ts / 40) % 360).toFixed(1) + "deg)";
+        beam.style.transform = "rotateY(" + ((ts / 9) % 360).toFixed(1) + "deg)";
+        netg.style.transform = "translate3d(80px," + (-18 + Math.sin(ts / 900) * 8).toFixed(1) + "px,0px)";
+        clouds.forEach(function (c) { c.x += dt * c.v / 1000; if (c.x > 420) c.x = -420; c.g.style.transform = "translate3d(" + c.x.toFixed(1) + "px," + (-c.y) + "px," + c.z + "px) scale3d(" + c.s + "," + c.s + "," + c.s + ")"; });
+        tTilt = -30 + my * -8;
+      }
+      angle += (tAng - angle) * 0.08; tilt += (tTilt - tilt) * 0.06;
+      world.style.transform = "scale(" + scale.toFixed(3) + ") rotateX(" + tilt.toFixed(2) + "deg) rotateY(" + (angle + (reduce ? 0 : mx * 10)).toFixed(2) + "deg)";
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+// ============================================================
+// Day-to-night cycle for the hero: the sun crosses the sky, sets,
+// the moon and stars come out, then the sun rises again.
+// It starts at the visitor's real local time and runs faster than real time.
+// Add ?hour=19.5 to the address to preview a particular time.
+// ============================================================
+(function () {
+  var svg = document.querySelector(".hero-scene svg");
+  if (!svg) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var sk = [$("sk0"), $("sk1"), $("sk2")], wt = [$("wt0"), $("wt1")];
+  var sun = $("layer-sun"), glow = $("sun-glow"), moon = $("moon"), stars = $("stars"), refl = $("reflect"), lights = $("boat-lights");
+
+  var DAY_SECONDS = 150;               // one full 24-hour cycle takes this long on screen
+  // hour, sky top, sky middle, sky bottom, water top, water bottom, star opacity
+  var KEYS = [
+    [0,    "#02060F", "#071423", "#040E0E", "#061A19", "#030C0D", 1],
+    [4.3,  "#040B1A", "#0C2236", "#061A18", "#082422", "#04100F", 1],
+    [5.7,  "#2C3A6E", "#B5708A", "#0B3B36", "#123F43", "#082622", .4],
+    [6.5,  "#F2B889", "#FBD9A0", "#0B3B36", "#1B5B55", "#0A302C", .05],
+    [8,    "#7DBBCB", "#F2DDA8", "#0B3B36", "#1F6B63", "#0B3631", 0],
+    [12,   "#4F9DB5", "#E5D6A0", "#0E4A43", "#2A7C72", "#0E3F3A", 0],
+    [15.5, "#F4E3B2", "#E7B06B", "#0B3B36", "#0F433D", "#082622", 0],
+    [17.4, "#F0B36A", "#E8785A", "#0B3B36", "#123F3A", "#082622", 0],
+    [18.3, "#5A4E8E", "#E0705F", "#0B3B36", "#0F3A38", "#071F1D", .25],
+    [19.2, "#1B2452", "#6A3F6C", "#0A312E", "#0B302D", "#061D1B", .7],
+    [19.9, "#050C20", "#0F2540", "#061B19", "#072622", "#040F10", .95],
+    [21,   "#02060F", "#071423", "#040E0E", "#061A19", "#030C0D", 1],
+    [24,   "#02060F", "#071423", "#040E0E", "#061A19", "#030C0D", 1]
+  ];
+  function hex(h) { var n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+  function mix(a, b, t) {
+    var x = hex(a), y = hex(b), r = [];
+    for (var i = 0; i < 3; i++) r.push(Math.round(x[i] + (y[i] - x[i]) * t));
+    return "rgb(" + r.join(",") + ")";
+  }
+  function sample(h) {
+    var i = 0;
+    while (i < KEYS.length - 2 && h >= KEYS[i + 1][0]) i++;
+    var a = KEYS[i], b = KEYS[i + 1], t = (h - a[0]) / (b[0] - a[0]);
+    return {
+      t: [mix(a[1], b[1], t), mix(a[2], b[2], t), mix(a[3], b[3], t)],
+      w: [mix(a[4], b[4], t), mix(a[5], b[5], t)],
+      s: a[6] + (b[6] - a[6]) * t
+    };
+  }
+  var clamp = function (v, lo, hi) { return Math.max(lo, Math.min(hi, v)); };
+
+  // position of a body that crosses the sky between two hours: left -> right along an arc
+  function arc(h, rise, set, top) {
+    var t = (h - rise) / (set - rise);
+    if (t < -0.09 || t > 1.09) return null;
+    var alt = Math.sin(Math.PI * t);
+    return { x: 420 + t * 710, y: 426 - top * alt, alt: alt, t: t };
+  }
+
+  function render(h) {
+    var c = sample(h);
+    sk.forEach(function (s, i) { s.setAttribute("stop-color", c.t[i]); });
+    wt.forEach(function (s, i) { s.setAttribute("stop-color", c.w[i]); });
+    stars.setAttribute("opacity", c.s.toFixed(3));
+
+    // sun: rises at 6, sets at 18
+    var s = arc(h, 6, 18, 310), vis = 0;
+    if (s) {
+      var low = 1 - clamp(s.alt * 2.2, 0, 1);                     // 1 near the horizon, 0 high up
+      var col = mix("#FFF8E0", "#FF9A55", Math.pow(low, 0.8));
+      sun.setAttribute("cx", s.x.toFixed(1)); sun.setAttribute("cy", s.y.toFixed(1));
+      sun.setAttribute("r", (70 + low * 18).toFixed(1)); sun.setAttribute("fill", col);
+      glow.setAttribute("cx", s.x.toFixed(1)); glow.setAttribute("cy", s.y.toFixed(1));
+      glow.setAttribute("r", (230 + low * 70).toFixed(0));
+      vis = clamp(s.alt * 5 + 0.35, 0, 1);
+      sun.setAttribute("opacity", (0.9 * vis).toFixed(2)); glow.setAttribute("opacity", (0.65 * vis).toFixed(2));
+    } else { sun.setAttribute("opacity", 0); glow.setAttribute("opacity", 0); }
+
+    // moon: rises at 18, sets at 30 (06:00 next day)
+    var mh = h < 12 ? h + 24 : h, m = arc(mh, 18, 30, 270), mvis = 0;
+    if (m) {
+      mvis = clamp(m.alt * 5 + 0.2, 0, 1) * clamp((c.s - 0.1) * 3, 0, 1);
+      moon.setAttribute("transform", "translate(" + m.x.toFixed(1) + " " + m.y.toFixed(1) + ")");
+      moon.setAttribute("opacity", mvis.toFixed(2));
+    } else moon.setAttribute("opacity", 0);
+
+    // reflection on the water under whichever body is up
+    var body = vis > mvis ? s : m, bv = Math.max(vis * 0.55, mvis * 0.5);
+    if (body && bv > 0.02) {
+      refl.setAttribute("transform", "translate(" + body.x.toFixed(1) + " 0)");
+      refl.setAttribute("fill", vis > mvis ? "#FFD79A" : "#DDE8FF");
+      refl.setAttribute("opacity", (bv * clamp(body.alt * 4, 0, 1)).toFixed(2));
+    } else refl.setAttribute("opacity", 0);
+
+    // houseboat lights come on at dusk and go off in the morning
+    lights.setAttribute("opacity", clamp((c.s - 0.1) * 1.6, 0, 1).toFixed(2));
+  }
+
+  var q = /[?&]hour=([\d.]+)/.exec(location.search);
+  var now = new Date();
+  var start = q ? parseFloat(q[1]) % 24 : now.getHours() + now.getMinutes() / 60;
+  render(start);
+  if (prefersReducedMotion) return;                  // still honours the visitor's real time of day
+
+  var visible = true, t0 = performance.now();
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(svg);
+  (function loop(ts) {
+    if (visible && !document.hidden) render((start + ((ts - t0) / 1000) * (24 / DAY_SECONDS)) % 24);
+    requestAnimationFrame(loop);
+  })(t0);
+})();
