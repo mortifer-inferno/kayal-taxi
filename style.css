@@ -2366,3 +2366,9 @@ body.has-plans .fab { bottom: 92px; }
 .shoot { opacity: 0; transform: translate(980px, 40px); animation: shoot 13s ease-in 3s infinite; }
 @keyframes shoot { 0% { opacity: 0; transform: translate(980px, 40px); } 2% { opacity: 1; } 8% { opacity: 0; transform: translate(640px, 190px); } 100% { opacity: 0; transform: translate(640px, 190px); } }
 @media (prefers-reduced-motion: reduce) { .shoot { animation: none; opacity: 0; } }
+
+/* Daytime legibility: a soft dark pool behind the headline only (the sun keeps its glow elsewhere) */
+.hero-copy { position: relative; isolation: isolate; }
+.hero-copy::before { content: ''; position: absolute; inset: -30px -56px; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 62% 62% at 38% 50%, rgba(8, 38, 34, calc(.62 * var(--day, 0))), transparent 78%); }
+.hero-copy::before { inset: -70px -110px; background: radial-gradient(ellipse closest-side at 42% 50%, rgba(8, 38, 34, calc(.6 * var(--day, 0))), rgba(8, 38, 34, calc(.28 * var(--day, 0))) 55%, transparent 100%); }
