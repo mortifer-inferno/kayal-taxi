@@ -1675,19 +1675,19 @@ document.querySelectorAll(".route-card a[data-route]").forEach(function (a) {
 })();
 
 // ============================================================
-// Day-to-night cycle for the hero: the sun crosses the sky, sets,
-// the moon and stars come out, then the sun rises again.
-// It starts at the visitor's real local time and runs faster than real time.
-// Add ?hour=19.5 to the address to preview a particular time.
+// Real-time day and night for the hero: the sun crosses the sky, sets,
+// the moon and stars come out, then the sun rises again, all following
+// the visitor's actual local time of day.
 // ============================================================
 (function () {
   var svg = document.querySelector(".hero-scene svg");
   if (!svg) return;
   var $ = function (id) { return document.getElementById(id); };
   var sk = [$("sk0"), $("sk1"), $("sk2")], wt = [$("wt0"), $("wt1")];
+  var heroEl = document.querySelector(".hero");
   var sun = $("layer-sun"), glow = $("sun-glow"), moon = $("moon"), stars = $("stars"), refl = $("reflect"), lights = $("boat-lights");
 
-  var DAY_SECONDS = 150;               // one full 24-hour cycle takes this long on screen
+  var DAY_SECONDS = 150;               // only used by the ?demo preview
   // hour, sky top, sky middle, sky bottom, water top, water bottom, star opacity
   var KEYS = [
     [0,    "#02060F", "#071423", "#040E0E", "#061A19", "#030C0D", 1],
@@ -1735,6 +1735,7 @@ document.querySelectorAll(".route-card a[data-route]").forEach(function (a) {
     sk.forEach(function (s, i) { s.setAttribute("stop-color", c.t[i]); });
     wt.forEach(function (s, i) { s.setAttribute("stop-color", c.w[i]); });
     stars.setAttribute("opacity", c.s.toFixed(3));
+    if (heroEl) heroEl.style.setProperty("--day", (1 - clamp(c.s * 1.2, 0, 1)).toFixed(2));   // daylight: darkens the area behind the headline
 
     // sun: rises at 6, sets at 18
     var s = arc(h, 6, 18, 310), vis = 0;
@@ -1769,13 +1770,23 @@ document.querySelectorAll(".route-card a[data-route]").forEach(function (a) {
     lights.setAttribute("opacity", clamp((c.s - 0.1) * 1.6, 0, 1).toFixed(2));
   }
 
-  var q = /[?&]hour=([\d.]+)/.exec(location.search);
-  var now = new Date();
-  var start = q ? parseFloat(q[1]) % 24 : now.getHours() + now.getMinutes() / 60;
-  render(start);
-  if (prefersReducedMotion) return;                  // still honours the visitor's real time of day
+  // Real time: the scene always shows the visitor's actual local time of day, and
+  // moves with the clock (it re-checks every 15 seconds, so dusk really does fall).
+  //   ?hour=21.5  -> freeze the scene at a chosen hour (for previewing)
+  //   ?demo       -> run a fast 150-second day/night cycle (for previewing)
+  function realHour() { var d = new Date(); return d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600; }
+  var qh = /[?&]hour=([\d.]+)/.exec(location.search);
+  var demo = /[?&]demo\b/.test(location.search);
 
-  var visible = true, t0 = performance.now();
+  if (qh) { render(parseFloat(qh[1]) % 24); return; }
+  render(realHour());
+  if (!demo) {
+    setInterval(function () { if (!document.hidden) render(realHour()); }, 15000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) render(realHour()); });
+    return;
+  }
+  if (prefersReducedMotion) return;
+  var visible = true, t0 = performance.now(), start = realHour();
   if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(svg);
   (function loop(ts) {
     if (visible && !document.hidden) render((start + ((ts - t0) / 1000) * (24 / DAY_SECONDS)) % 24);
